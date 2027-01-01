@@ -1,0 +1,37 @@
+{
+    "name": "payment-comeback/payment-comeback",
+    "description": "Automatic retries and a money report for failed WooCommerce Subscriptions renewals.",
+    "version": "1.0.0",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+        "wordpress",
+        "woocommerce",
+        "subscriptions",
+        "failed-payments"
+    ],
+    "homepage": "https://hookstack.pro/",
+    "authors": [
+        {
+            "name": "Rishad Alam",
+            "homepage": "https://profiles.wordpress.org/rishadbitcode/"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "PaymentComeback\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "7.4.33"
+        },
+        "platform-check": false
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

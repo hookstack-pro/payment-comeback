@@ -1,0 +1,61 @@
+<?php
+/**
+ * Abstract service provider.
+ *
+ * @package PaymentComeback
+ */
+
+declare( strict_types=1 );
+
+namespace PaymentComeback\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+use PaymentComeback\Core\Contracts\ServiceProviderInterface;
+
+/**
+ * Base class for service providers.
+ *
+ * @since 1.0.0
+ */
+abstract class ServiceProvider implements ServiceProviderInterface {
+
+	/**
+	 * The application instance.
+	 *
+	 * @since 1.0.0
+	 * @var Application
+	 */
+	protected $app;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param Application $app The application instance.
+	 */
+	public function __construct( Application $app ) {
+		$this->app = $app;
+	}
+
+	/**
+	 * Register bindings into the container.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	public function register(): void {
+	}
+
+	/**
+	 * Boot the provider once all providers have been registered.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	public function boot(): void {
+	}
+}

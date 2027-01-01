@@ -1,0 +1,630 @@
+# Copyright (C) 2027 Rishad Alam
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Payment Comeback for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://hookstack.pro/contact\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-01T12:37:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: payment-comeback\n"
+
+#. Plugin Name of the plugin
+#: payment-comeback.php
+msgid "Payment Comeback for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: payment-comeback.php
+msgid "https://hookstack.pro/"
+msgstr ""
+
+#. Description of the plugin
+#: payment-comeback.php
+msgid "Failed payment recovery for WooCommerce Subscriptions: turn on automatic retries and see how much money comes back."
+msgstr ""
+
+#. Author of the plugin
+#: payment-comeback.php
+msgid "Rishad Alam"
+msgstr ""
+
+#. Author URI of the plugin
+#: payment-comeback.php
+msgid "https://profiles.wordpress.org/rishadbitcode/"
+msgstr ""
+
+#: payment-comeback.php:34
+msgid "Payment Comeback is missing some of its files. Delete the plugin and install it again from the Plugins screen."
+msgstr ""
+
+#: src/Admin/Menu.php:94
+#: src/Admin/Menu.php:95
+#: src/Privacy/PersonalData.php:68
+#: src/Privacy/PersonalData.php:85
+#: src/Privacy/PersonalData.php:165
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Payment Comeback"
+msgstr ""
+
+#: src/Admin/Menu.php:113
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/Menu.php:114
+#: public/build/assets/admin-Dd8NwzpT.js:19
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Failed payments"
+msgstr ""
+
+#: src/Admin/Menu.php:115
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Retries"
+msgstr ""
+
+#: src/Admin/Menu.php:116
+#: public/build/assets/admin-Dd8NwzpT.js:15
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Activity"
+msgstr ""
+
+#: src/Admin/Pages/DashboardPage.php:51
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/Admin/PluginLinks.php:52
+msgid "Open"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:75
+msgid "Get help"
+msgstr ""
+
+#: src/Core/Plugin.php:58
+#: src/Support/Requirements.php:46
+msgid "Payment Comeback requires WooCommerce to be installed and active."
+msgstr ""
+
+#: src/Core/Plugin.php:59
+msgid "Plugin dependency missing"
+msgstr ""
+
+#: src/Http/Controllers/RetryController.php:113
+msgid "Turn on WooCommerce Subscriptions first."
+msgstr ""
+
+#: src/Http/Controllers/RetryController.php:132
+msgid "Retry schedule changed."
+msgstr ""
+
+#: src/Http/Controllers/RetryController.php:137
+msgid "Retries turned on."
+msgstr ""
+
+#: src/Http/Controllers/RetryController.php:137
+msgid "Retries turned off."
+msgstr ""
+
+#: src/Http/Kernel.php:78
+msgid "This route has no authorization middleware. Add ->middleware(...) or mark it ->public() explicitly."
+msgstr ""
+
+#: src/Http/Middleware/RequireCapability.php:55
+#: src/Http/Requests/FormRequest.php:84
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: src/Http/Middleware/VerifyNonce.php:38
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:105
+msgid "The %s field is required."
+msgstr ""
+
+#: src/Http/Requests/FormRequest.php:128
+msgid "The submitted data is invalid."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:177
+msgid "The %s field must be a string."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:182
+msgid "The %s field must be an integer."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:187
+msgid "The %s field must be a valid email address."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:192
+msgid "The %s field must be a valid URL."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:197
+msgid "The selected %s is invalid."
+msgstr ""
+
+#. translators: 1: form field name, 2: maximum length.
+#: src/Http/Requests/FormRequest.php:207
+msgid "The %1$s field may not be longer than %2$d characters."
+msgstr ""
+
+#. translators: 1: form field name, 2: minimum length.
+#: src/Http/Requests/FormRequest.php:216
+msgid "The %1$s field must be at least %2$d characters."
+msgstr ""
+
+#: src/Http/Router.php:368
+msgid "An unexpected error occurred while handling the request."
+msgstr ""
+
+#: src/Privacy/PersonalData.php:109
+msgid "Failed renewal payments"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:113
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Order"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:117
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Amount"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:121
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Failed on"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:125
+msgid "Reason"
+msgstr ""
+
+#: src/Privacy/PersonalData.php:166
+msgid "When the payment of a subscription renewal fails, we save the order number, the amount, the date and the reason the bank gave. We use this to try the payment again and to see how many payments fail."
+msgstr ""
+
+#: src/Recovery/Cases.php:231
+msgid "Payment won back."
+msgstr ""
+
+#: src/Recovery/Cases.php:233
+msgid "Payment lost: the order or its subscription ended."
+msgstr ""
+
+#. translators: %s: why the payment failed, for example "Card expired".
+#: src/Recovery/Cases.php:333
+msgid "Payment failed: %s."
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:110
+msgid "Card expired"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:112
+msgid "Not enough money"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:115
+msgid "Card limit reached"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:119
+msgid "Card lost or stolen"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:122
+msgid "Bank wants the customer to confirm"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:127
+msgid "Card details are wrong"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:130
+msgid "Card does not allow this payment"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:134
+msgid "Bank refused without a reason"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:139
+msgid "Card can no longer be charged"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:141
+msgid "Bank was not available"
+msgstr ""
+
+#: src/Recovery/DeclineReason.php:143
+msgid "Reason not known"
+msgstr ""
+
+#: src/Recovery/PaymentGuard.php:190
+msgid "The customer sent a payment that has no result yet, so the next try waits. Look at your payment provider if this stays."
+msgstr ""
+
+#: src/Recovery/PaymentGuard.php:191
+msgid "The customer is paying now, so the next try waits 15 minutes."
+msgstr ""
+
+#: src/Recovery/PaymentGuard.php:290
+msgid "We are trying your saved card right now. Please wait a minute."
+msgstr ""
+
+#: src/Recovery/PaymentGuard.php:296
+msgid "This renewal needs no payment any more."
+msgstr ""
+
+#: src/Recovery/RetrySchedule.php:129
+msgid "Please choose a schedule."
+msgstr ""
+
+#. translators: %d: highest number of tries.
+#: src/Recovery/RetrySchedule.php:228
+msgid "Use 1 to %d tries."
+msgstr ""
+
+#. translators: 1: shortest wait in hours, 2: longest wait in days.
+#: src/Recovery/RetrySchedule.php:233
+msgid "Wait %1$d hours to %2$d days between two tries."
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Recovery/RetrySchedule.php:238
+msgid "All tries together must fit in %d days."
+msgstr ""
+
+#: src/Recovery/SavedCard.php:126
+msgid "The new card of the customer did not work, so the next try uses the card from before."
+msgstr ""
+
+#: src/Support/ExtensionPoints.php:298
+msgid "by a retry"
+msgstr ""
+
+#: src/Support/Facades/Facade.php:67
+msgid "The facade application has not been set."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Please update WooCommerce Subscriptions"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Turn on WooCommerce Subscriptions"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Payment Comeback needs version 7.0 or newer."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Payment Comeback wins back the failed renewals of that plugin."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Go to Plugins"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "This could not be loaded"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Try again"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Dismiss notice"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Pages"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:11
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: public/build/assets/admin-Dd8NwzpT.js:13
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:13
+msgid "Next"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:13
+msgid "Something went wrong."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:13
+msgid "Keep everything"
+msgstr ""
+
+#. translators: %d: number of days.
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Keep %d day"
+msgid_plural "Keep %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "How long to keep activity"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Saved."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Nothing happened yet"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Failed and paid renewals show up here."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "When"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "What happened"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Delete all activity?"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "Delete all activity"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Won back"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Lost"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Still open"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:15
+msgid "No more tries"
+msgstr ""
+
+#. translators: %s: date and time.
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Next try %s"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Customer"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Why it failed"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:17
+msgid "Now"
+msgstr ""
+
+#. translators: %s: order number with "#".
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Order %s"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Show"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "All"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "No failed payments"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Nothing here"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:19
+msgid "Refunded"
+msgstr ""
+
+#. translators: 1: amount of money, 2: number of days.
+#: public/build/assets/admin-Dd8NwzpT.js:21
+msgid "%1$s won back in the last %2$d day"
+msgid_plural "%1$s won back in the last %2$d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of payments, 2: amount of money.
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "%1$d renewal payment failed, worth %2$s."
+msgid_plural "%1$d renewal payments failed, worth %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "This is a copy of your store, so no card is charged here."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "Failed payments are not tried again"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "Turn on retries, and your store tries each card again by itself."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Retries are on."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "Turn on retries"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "Reading your last 90 days…"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "No failed payments in the last 90 days"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:23
+msgid "If a renewal payment fails, you see it here."
+msgstr ""
+
+#. translators: %s: date.
+#: public/build/assets/admin-Dd8NwzpT.js:25
+msgid "Complete since %s. Payments won back earlier can be missing."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:25
+msgid "Latest failed payments"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:25
+msgid "See all"
+msgstr ""
+
+#. translators: %d: number of the try.
+#: public/build/assets/admin-Dd8NwzpT.js:27
+msgid "Try %d"
+msgstr ""
+
+#. translators: %s: name of the try, for example "Try 2".
+#: public/build/assets/admin-Dd8NwzpT.js:29
+msgid "%s: how long to wait"
+msgstr ""
+
+#. translators: %s: name of the try, for example "Try 2".
+#: public/build/assets/admin-Dd8NwzpT.js:31
+msgid "%s: hours or days"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:31
+msgid "hours later"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:31
+msgid "days later"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:31
+msgid "Remove"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:31
+msgid "Add a try"
+msgstr ""
+
+#. translators: 1: most tries, 2: shortest wait in hours, 3: longest wait in days, 4: days for all tries together.
+#: public/build/assets/admin-Dd8NwzpT.js:33
+msgid "Up to %1$d tries, %2$d hours to %3$d days apart, %4$d days in all. More can upset the banks."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:33
+msgid "Short"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:33
+msgid "Long"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:33
+msgid "Normal"
+msgstr ""
+
+#. translators: 1: number of tries, for example "6 tries", 2: number of days, for example "14 days".
+#: public/build/assets/admin-Dd8NwzpT.js:35
+msgid "%1$s in %2$s"
+msgstr ""
+
+#. translators: %d: number of tries.
+#: public/build/assets/admin-Dd8NwzpT.js:37
+msgid "%d try"
+msgid_plural "%d tries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of days.
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Try failed payments again"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Retries are off."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "How long to keep trying"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Recommended"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:39
+msgid "Advanced: set each try yourself"
+msgstr ""
+
+#. translators: %s: names of payment methods, for example "PayPal Standard, Check payments".
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Not possible for payments with: %s"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Save"
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Used for payments that fail from now on."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Something went wrong. Please reload the page."
+msgstr ""
+
+#: public/build/assets/admin-Dd8NwzpT.js:41
+msgid "Payment Comeback could not start. Please reload the page."
+msgstr ""

@@ -1,0 +1,12 @@
+{
+  "admin/main.tsx": {
+    "file": "assets/admin-Dd8NwzpT.js",
+    "name": "admin",
+    "src": "admin/main.tsx",
+    "isEntry": true
+  },
+  "style.css": {
+    "file": "assets/style-DTYgfuyp.css",
+    "src": "style.css"
+  }
+}
