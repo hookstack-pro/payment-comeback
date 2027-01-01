@@ -1,4 +1,4 @@
-# RenewSteady - Failed payment recovery for WooCommerce Subscriptions
+# RenewSteady
 
 Failed payment recovery for WooCommerce Subscriptions. Turn on automatic retries and see how much money comes back.
 

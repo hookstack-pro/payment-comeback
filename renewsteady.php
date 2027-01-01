@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       RenewSteady - Failed payment recovery for WooCommerce Subscriptions
+ * Plugin Name:       RenewSteady
  * Plugin URI:        https://hookstack.pro/
  * Description:       Turn on automatic retries for failed renewals and see how much money comes back.
  * Version:           1.0.0

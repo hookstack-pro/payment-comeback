@@ -1,4 +1,4 @@
-=== RenewSteady - Failed payment recovery for WooCommerce Subscriptions ===
+=== RenewSteady ===
 Contributors: rishadbitcode
 Tags: woocommerce, subscriptions, failed payments, dunning, payment retry
 Requires at least: 6.5
