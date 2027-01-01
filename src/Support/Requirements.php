@@ -2,12 +2,12 @@
 /**
  * Runtime dependency checks.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,7 +43,7 @@ final class Requirements {
 		}
 
 		echo '<div class="notice notice-error"><p>';
-		echo esc_html__( 'Payment Comeback requires WooCommerce to be installed and active.', 'payment-comeback' );
+		echo esc_html__( 'RenewSteady requires WooCommerce to be installed and active.', 'renewsteady' );
 		echo '</p></div>';
 	}
 }

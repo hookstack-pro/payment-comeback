@@ -2,11 +2,11 @@
 /**
  * Admin React mount point.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wrap">
-	<div id="payment-comeback-root"></div>
+	<div id="renewsteady-root"></div>
 </div>

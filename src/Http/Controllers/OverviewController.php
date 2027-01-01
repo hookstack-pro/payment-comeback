@@ -2,19 +2,19 @@
 /**
  * First screen.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Controllers;
+namespace RenewSteady\Http\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Recovery\History;
-use PaymentComeback\Recovery\Report;
-use PaymentComeback\Subscriptions\Subscriptions;
+use RenewSteady\Core\Application;
+use RenewSteady\Recovery\History;
+use RenewSteady\Recovery\Report;
+use RenewSteady\Subscriptions\Subscriptions;
 use WP_REST_Request;
 use WP_REST_Response;
 

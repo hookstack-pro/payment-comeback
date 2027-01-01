@@ -2,17 +2,17 @@
 /**
  * Admin menu registration.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Admin;
+namespace RenewSteady\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Admin\Pages\DashboardPage;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Admin\Pages\DashboardPage;
+use RenewSteady\Support\ExtensionPoints;
 
 /**
  * Registers the plugin's top-level admin menu page.
@@ -27,7 +27,7 @@ final class Menu {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	public const SLUG = 'payment-comeback';
+	public const SLUG = 'renewsteady';
 
 	/**
 	 * Menu icon as an SVG data URI. WordPress paints it in the colour of the admin scheme.
@@ -91,8 +91,8 @@ final class Menu {
 		$capability = 'manage_woocommerce';
 
 		$hook = add_menu_page(
-			__( 'Payment Comeback', 'payment-comeback' ),
-			__( 'Payment Comeback', 'payment-comeback' ),
+			__( 'RenewSteady', 'renewsteady' ),
+			__( 'RenewSteady', 'renewsteady' ),
 			$capability,
 			self::SLUG,
 			array( $this->dashboard, 'render' ),
@@ -110,10 +110,10 @@ final class Menu {
 
 		$submenus = ExtensionPoints::admin_pages(
 			array(
-				self::SLUG               => array( __( 'Overview', 'payment-comeback' ), '/' ),
-				self::SLUG . '-payments' => array( __( 'Failed payments', 'payment-comeback' ), '/payments' ),
-				self::SLUG . '-retries'  => array( __( 'Retries', 'payment-comeback' ), '/retries' ),
-				self::SLUG . '-activity' => array( __( 'Activity', 'payment-comeback' ), '/activity' ),
+				self::SLUG               => array( __( 'Overview', 'renewsteady' ), '/' ),
+				self::SLUG . '-payments' => array( __( 'Failed payments', 'renewsteady' ), '/payments' ),
+				self::SLUG . '-retries'  => array( __( 'Retries', 'renewsteady' ), '/retries' ),
+				self::SLUG . '-activity' => array( __( 'Activity', 'renewsteady' ), '/activity' ),
 			)
 		);
 
@@ -142,7 +142,7 @@ final class Menu {
 	}
 
 	/**
-	 * Place Payment Comeback immediately below WooCommerce in the admin menu.
+	 * Place RenewSteady immediately below WooCommerce in the admin menu.
 	 *
 	 * @since 1.0.0
 	 *

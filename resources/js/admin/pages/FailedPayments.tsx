@@ -28,21 +28,21 @@ export const FailedPayments = () => {
 	}
 
 	return (
-		<section className="pc-card">
-			<div className="pc-card__head">
-				<h2 className="pc-card__title">
-					{__('Failed payments', 'payment-comeback')}
+		<section className="rs-card">
+			<div className="rs-card__head">
+				<h2 className="rs-card__title">
+					{__('Failed payments', 'renewsteady')}
 				</h2>
 				<div
-					className="pc-filter"
+					className="rs-filter"
 					role="group"
-					aria-label={__('Show', 'payment-comeback')}
+					aria-label={__('Show', 'renewsteady')}
 				>
 					{FILTERS.map((filter) => (
 						<button
 							key={filter}
 							type="button"
-							className="pc-filter__item"
+							className="rs-filter__item"
 							aria-pressed={filter === status}
 							onClick={() => {
 								setStatus(filter);
@@ -50,7 +50,7 @@ export const FailedPayments = () => {
 							}}
 						>
 							{filter === ''
-								? __('All', 'payment-comeback')
+								? __('All', 'renewsteady')
 								: statusLabel(filter)}
 						</button>
 					))}
@@ -58,16 +58,16 @@ export const FailedPayments = () => {
 			</div>
 
 			{data?.total === 0 ? (
-				<div className="pc-empty">
-					<p className="pc-empty__title">
+				<div className="rs-empty">
+					<p className="rs-empty__title">
 						{status === ''
-							? __('No failed payments', 'payment-comeback')
-							: __('Nothing here', 'payment-comeback')}
+							? __('No failed payments', 'renewsteady')
+							: __('Nothing here', 'renewsteady')}
 					</p>
 				</div>
 			) : (
-				<div className="pc-table-wrap">
-					<table className="pc-table is-stacked">
+				<div className="rs-table-wrap">
+					<table className="rs-table is-stacked">
 						<FailureHead />
 						<tbody>
 							{isPending ? (

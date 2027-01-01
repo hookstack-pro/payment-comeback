@@ -27,7 +27,7 @@ export const formatDayRange = (start: string, end: string): string =>
 		? formatDay(start, true)
 		: sprintf(
 				/* translators: 1: first day of a date range, 2: last day of the range. */
-				__('%1$s – %2$s', 'payment-comeback'),
+				__('%1$s – %2$s', 'renewsteady'),
 				formatDay(start),
 				formatDay(end)
 			);
@@ -53,7 +53,7 @@ export const formatAgo = (utc: string, now = Date.now()): string => {
 	const elapsed = Math.abs(seconds);
 
 	if (elapsed < 60) {
-		return __('just now', 'payment-comeback');
+		return __('just now', 'renewsteady');
 	}
 
 	const [unit, size] = UNITS.find(([, , below]) => elapsed < below) ?? [
@@ -82,7 +82,7 @@ export const formatDateTime = (utc: string): string => {
 		dateStyle: 'medium',
 		timeStyle: 'short',
 	};
-	const timeZone = window.PaymentComeback?.timezone ?? '';
+	const timeZone = window.RenewSteady?.timezone ?? '';
 	// WordPress gives a bare offset such as "+05:30" when no city is set, which some browsers reject as a time zone.
 	const offset = /^([+-])(\d{2}):(\d{2})$/.exec(timeZone);
 
@@ -113,7 +113,7 @@ export const formatMinutes = (minutes: number): string => {
 
 		return sprintf(
 			/* translators: %d: number of days. */
-			_n('%d day', '%d days', days, 'payment-comeback'),
+			_n('%d day', '%d days', days, 'renewsteady'),
 			days
 		);
 	}
@@ -123,14 +123,14 @@ export const formatMinutes = (minutes: number): string => {
 
 		return sprintf(
 			/* translators: %d: number of hours. */
-			_n('%d hour', '%d hours', hours, 'payment-comeback'),
+			_n('%d hour', '%d hours', hours, 'renewsteady'),
 			hours
 		);
 	}
 
 	return sprintf(
 		/* translators: %d: number of minutes. */
-		_n('%d minute', '%d minutes', minutes, 'payment-comeback'),
+		_n('%d minute', '%d minutes', minutes, 'renewsteady'),
 		minutes
 	);
 };

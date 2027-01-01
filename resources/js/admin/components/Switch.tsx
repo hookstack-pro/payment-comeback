@@ -14,7 +14,7 @@ export const Switch = ({
 	const id = useId();
 
 	return (
-		<label className="pc-switch" htmlFor={id}>
+		<label className="rs-switch" htmlFor={id}>
 			<input
 				id={id}
 				type="checkbox"
@@ -26,8 +26,8 @@ export const Switch = ({
 					onChange(event.target.checked);
 				}}
 			/>
-			<span className="pc-switch__track">
-				<span className="pc-switch__thumb" />
+			<span className="rs-switch__track">
+				<span className="rs-switch__thumb" />
 			</span>
 		</label>
 	);

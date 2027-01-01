@@ -2,16 +2,16 @@
 /**
  * Every hook other code can use to extend the plugin.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 use WC_Order;
 
 /**
@@ -32,13 +32,13 @@ final class ExtensionPoints {
 	 */
 	public static function loaded( Application $app ): void {
 		/**
-		 * Fires after Payment Comeback has started and all its services are ready.
+		 * Fires after RenewSteady has started and all its services are ready.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param Application $app The application instance.
 		 */
-		do_action( 'payment_comeback_loaded', $app );
+		do_action( 'renewsteady_loaded', $app );
 	}
 
 	/**
@@ -57,7 +57,7 @@ final class ExtensionPoints {
 		 *
 		 * @param array{url: string, manifest: string} $bundle Base URL and Vite manifest path.
 		 */
-		$answer = apply_filters( 'payment_comeback_admin_asset_bundle', $bundle );
+		$answer = apply_filters( 'renewsteady_admin_asset_bundle', $bundle );
 
 		if ( ! is_array( $answer ) || ! isset( $answer['url'], $answer['manifest'] ) || ! is_string( $answer['url'] ) || ! is_string( $answer['manifest'] ) ) {
 			return $bundle;
@@ -85,7 +85,7 @@ final class ExtensionPoints {
 		 *
 		 * @param array<string, mixed> $data Boot data.
 		 */
-		$answer = apply_filters( 'payment_comeback_admin_boot_data', $data );
+		$answer = apply_filters( 'renewsteady_admin_boot_data', $data );
 
 		// The app cannot start without its own keys, so a listener can only add to them.
 		return is_array( $answer ) ? array_merge( $answer, $data ) : $data;
@@ -107,7 +107,7 @@ final class ExtensionPoints {
 		 *
 		 * @param array<string, array{0: string, 1: string}> $pages Page slug => title and app route.
 		 */
-		$answer = apply_filters( 'payment_comeback_admin_pages', $pages );
+		$answer = apply_filters( 'renewsteady_admin_pages', $pages );
 
 		if ( ! is_array( $answer ) ) {
 			return $pages;
@@ -142,7 +142,7 @@ final class ExtensionPoints {
 		 * @param int    $order_id Renewal order.
 		 * @param string $reason   Decline code, or empty when the reason is not known.
 		 */
-		do_action( 'payment_comeback_failure_opened', $order_id, $reason );
+		do_action( 'renewsteady_failure_opened', $order_id, $reason );
 	}
 
 	/**
@@ -163,7 +163,7 @@ final class ExtensionPoints {
 		 * @param int    $order_id Renewal order.
 		 * @param string $reason   Decline code, or empty when the reason is not known.
 		 */
-		do_action( 'payment_comeback_failure_repeated', $order_id, $reason );
+		do_action( 'renewsteady_failure_repeated', $order_id, $reason );
 	}
 
 	/**
@@ -184,7 +184,7 @@ final class ExtensionPoints {
 		 * @param int    $order_id Renewal order.
 		 * @param string $status   `won_back` or `lost`.
 		 */
-		do_action( 'payment_comeback_failure_closed', $order_id, $status );
+		do_action( 'renewsteady_failure_closed', $order_id, $status );
 	}
 
 	/**
@@ -207,7 +207,7 @@ final class ExtensionPoints {
 		 * @param string   $code  Code the plugin found, or empty.
 		 * @param WC_Order $order Renewal order.
 		 */
-		$answer = apply_filters( 'payment_comeback_decline_code', $code, $order );
+		$answer = apply_filters( 'renewsteady_decline_code', $code, $order );
 
 		return (string) substr( sanitize_key( is_string( $answer ) ? $answer : $code ), 0, 64 );
 	}
@@ -232,7 +232,7 @@ final class ExtensionPoints {
 		 * @param string   $state `free` when it cannot, `open` when it can or did, or empty when the plugin cannot tell.
 		 * @param WC_Order $order Renewal order.
 		 */
-		$answer = apply_filters( 'payment_comeback_payment_state', $state, $order );
+		$answer = apply_filters( 'renewsteady_payment_state', $state, $order );
 
 		return in_array( $answer, array( 'free', 'open', '' ), true ) ? $answer : $state;
 	}
@@ -255,7 +255,7 @@ final class ExtensionPoints {
 		 * @param string $source   `retry` or `other`.
 		 * @param int    $order_id Renewal order.
 		 */
-		$answer = apply_filters( 'payment_comeback_win_source', $source, $order_id );
+		$answer = apply_filters( 'renewsteady_win_source', $source, $order_id );
 		$answer = is_string( $answer ) ? (string) substr( sanitize_key( $answer ), 0, 20 ) : '';
 
 		return '' !== $answer ? $answer : $source;
@@ -281,7 +281,7 @@ final class ExtensionPoints {
 		 * @param int                  $number   Number of the try, from 0.
 		 * @param int                  $order_id Renewal order.
 		 */
-		$answer = apply_filters( 'payment_comeback_retry_rule', $rule, $number, $order_id );
+		$answer = apply_filters( 'renewsteady_retry_rule', $rule, $number, $order_id );
 
 		return is_array( $answer ) ? $answer : $rule;
 	}
@@ -295,7 +295,7 @@ final class ExtensionPoints {
 	 * @return string
 	 */
 	public static function source_label( string $source ): string {
-		$label = 'retry' === $source ? __( 'by a retry', 'payment-comeback' ) : '';
+		$label = 'retry' === $source ? __( 'by a retry', 'renewsteady' ) : '';
 
 		/**
 		 * Filters the name of a source, for example "by a retry". Return an empty text to show nothing.
@@ -303,9 +303,9 @@ final class ExtensionPoints {
 		 * @since 1.0.0
 		 *
 		 * @param string $label  Name.
-		 * @param string $source Source that `payment_comeback_win_source` gave.
+		 * @param string $source Source that `renewsteady_win_source` gave.
 		 */
-		$answer = apply_filters( 'payment_comeback_source_label', $label, $source );
+		$answer = apply_filters( 'renewsteady_source_label', $label, $source );
 
 		return is_string( $answer ) ? $answer : $label;
 	}

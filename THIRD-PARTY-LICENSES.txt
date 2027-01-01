@@ -1,7 +1,7 @@
-Payment Comeback third-party software notices
+RenewSteady third-party software notices
 =========================================
 
-The compiled Payment Comeback admin application includes the following software:
+The compiled RenewSteady admin application includes the following software:
 
 * Axios 1.22.0
   Copyright (c) 2014-present Matt Zabriskie & Collaborators

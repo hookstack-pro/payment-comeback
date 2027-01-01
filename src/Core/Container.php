@@ -2,21 +2,21 @@
 /**
  * Dependency-injection container with reflection auto-wiring.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core;
+namespace RenewSteady\Core;
 
 defined( 'ABSPATH' ) || exit;
 
 use Closure;
-use PaymentComeback\Core\Contracts\ContainerInterface;
 use ReflectionClass;
 use ReflectionNamedType;
 use ReflectionParameter;
 use ReflectionType;
+use RenewSteady\Core\Contracts\ContainerInterface;
 
 /**
  * A small Laravel-inspired service container.

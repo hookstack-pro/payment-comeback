@@ -2,17 +2,17 @@
 /**
  * Route service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\ServiceProvider;
-use PaymentComeback\Http\Router;
+use RenewSteady\Core\ServiceProvider;
+use RenewSteady\Http\Router;
 
 /**
  * Loads the REST routes and registers them on `rest_api_init`.

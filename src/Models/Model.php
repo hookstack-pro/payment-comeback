@@ -2,12 +2,12 @@
 /**
  * Base model.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Models;
+namespace RenewSteady\Models;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -70,7 +70,7 @@ abstract class Model {
 	public function get_table(): string {
 		global $wpdb;
 
-		return $wpdb->prefix . 'payment_comeback_' . $this->table;
+		return $wpdb->prefix . 'renewsteady_' . $this->table;
 	}
 
 	/**

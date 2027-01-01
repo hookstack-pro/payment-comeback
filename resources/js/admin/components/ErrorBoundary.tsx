@@ -18,17 +18,17 @@ export class ErrorBoundary extends Component<Props, State> {
 
 	public override componentDidCatch(error: Error, info: ErrorInfo): void {
 		// eslint-disable-next-line no-console
-		console.error('Payment Comeback render error:', error, info);
+		console.error('RenewSteady render error:', error, info);
 	}
 
 	public override render(): ReactNode {
 		if (this.state.hasError) {
 			return (
-				<div className="pc-app">
-					<div className="pc-notice is-error" role="alert">
+				<div className="rs-app">
+					<div className="rs-notice is-error" role="alert">
 						{__(
 							'Something went wrong. Please reload the page.',
-							'payment-comeback'
+							'renewsteady'
 						)}
 					</div>
 				</div>

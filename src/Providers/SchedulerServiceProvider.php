@@ -2,19 +2,19 @@
 /**
  * Scheduler service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\ServiceProvider;
-use PaymentComeback\Cron\Cleanup;
-use PaymentComeback\Cron\Scheduler;
-use PaymentComeback\Support\Requirements;
+use RenewSteady\Core\ServiceProvider;
+use RenewSteady\Cron\Cleanup;
+use RenewSteady\Cron\Scheduler;
+use RenewSteady\Support\Requirements;
 
 /**
  * Registers the background job handlers and keeps the recurring jobs scheduled.
@@ -39,7 +39,7 @@ final class SchedulerServiceProvider extends ServiceProvider {
 		);
 
 		add_action( 'init', array( $this, 'sync_schedule' ) );
-		add_action( 'payment_comeback_activated', array( $this, 'sync_schedule' ) );
+		add_action( 'renewsteady_activated', array( $this, 'sync_schedule' ) );
 	}
 
 	/**

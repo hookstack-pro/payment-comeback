@@ -2,22 +2,22 @@
 /**
  * Application configuration: the service providers, in boot order.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Providers\AdminServiceProvider;
-use PaymentComeback\Providers\AppServiceProvider;
-use PaymentComeback\Providers\AssetServiceProvider;
-use PaymentComeback\Providers\RecoveryServiceProvider;
-use PaymentComeback\Providers\RouteServiceProvider;
-use PaymentComeback\Providers\SchedulerServiceProvider;
+use RenewSteady\Providers\AdminServiceProvider;
+use RenewSteady\Providers\AppServiceProvider;
+use RenewSteady\Providers\AssetServiceProvider;
+use RenewSteady\Providers\RecoveryServiceProvider;
+use RenewSteady\Providers\RouteServiceProvider;
+use RenewSteady\Providers\SchedulerServiceProvider;
 
 return array(
-	'name'      => 'Payment Comeback',
+	'name'      => 'RenewSteady',
 	'providers' => array(
 		AppServiceProvider::class,
 		RecoveryServiceProvider::class,

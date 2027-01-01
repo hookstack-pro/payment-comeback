@@ -2,19 +2,19 @@
 /**
  * Asset service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Admin\Menu;
-use PaymentComeback\Core\ServiceProvider;
-use PaymentComeback\Subscriptions\Subscriptions;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Admin\Menu;
+use RenewSteady\Core\ServiceProvider;
+use RenewSteady\Subscriptions\Subscriptions;
+use RenewSteady\Support\ExtensionPoints;
 
 /**
  * Enqueues the compiled admin assets resolved through Vite's manifest.
@@ -30,7 +30,7 @@ final class AssetServiceProvider extends ServiceProvider {
 	 * @api
 	 * @var string
 	 */
-	public const HANDLE = 'payment-comeback-admin';
+	public const HANDLE = 'renewsteady-admin';
 
 	/**
 	 * Boot the provider.
@@ -61,7 +61,7 @@ final class AssetServiceProvider extends ServiceProvider {
 		$route = $menu->route_for_hook( $hook_suffix );
 
 		$version   = $this->app->version();
-		$base_file = $this->app->base_path( 'payment-comeback.php' );
+		$base_file = $this->app->base_path( 'renewsteady.php' );
 		$boot_data = $this->boot_data( $route, $menu->route_pages() );
 
 		/**
@@ -76,7 +76,7 @@ final class AssetServiceProvider extends ServiceProvider {
 		 * @param string $boot_data           Sanitized JavaScript bootstrap data.
 		 */
 		$use_compiled_assets = (bool) apply_filters(
-			'payment_comeback_use_compiled_admin_assets',
+			'renewsteady_use_compiled_admin_assets',
 			true,
 			$this->app->base_path(),
 			$boot_data
@@ -113,7 +113,7 @@ final class AssetServiceProvider extends ServiceProvider {
 			);
 
 			wp_add_inline_script( self::HANDLE, $boot_data, 'before' );
-			wp_set_script_translations( self::HANDLE, 'payment-comeback' );
+			wp_set_script_translations( self::HANDLE, 'renewsteady' );
 		}
 
 		if ( isset( $entry['css'] ) && is_array( $entry['css'] ) ) {
@@ -183,7 +183,7 @@ final class AssetServiceProvider extends ServiceProvider {
 	}
 
 	/**
-	 * Build the `window.PaymentComeback` bootstrap script.
+	 * Build the `window.RenewSteady` bootstrap script.
 	 *
 	 * @since 1.0.0
 	 *
@@ -195,7 +195,7 @@ final class AssetServiceProvider extends ServiceProvider {
 		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
 
 		$data = array(
-			'apiUrl'        => esc_url_raw( rest_url( 'payment-comeback/v1' ) ),
+			'apiUrl'        => esc_url_raw( rest_url( 'renewsteady/v1' ) ),
 			'nonce'         => wp_create_nonce( 'wp_rest' ),
 			'initialRoute'  => $route,
 			'subscriptions' => $this->app->make( Subscriptions::class )->status(),
@@ -220,6 +220,6 @@ final class AssetServiceProvider extends ServiceProvider {
 			$json = wp_json_encode( $data );
 		}
 
-		return 'window.PaymentComeback = ' . ( false === $json ? '{}' : $json ) . ';';
+		return 'window.RenewSteady = ' . ( false === $json ? '{}' : $json ) . ';';
 	}
 }

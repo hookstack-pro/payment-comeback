@@ -2,12 +2,12 @@
 /**
  * Links on the Plugins screen.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Admin;
+namespace RenewSteady\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -49,7 +49,7 @@ final class PluginLinks {
 		$overview = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'admin.php?page=' . Menu::SLUG ) ),
-			esc_html__( 'Open', 'payment-comeback' )
+			esc_html__( 'Open', 'renewsteady' )
 		);
 
 		return array_merge( array( 'overview' => $overview ), $links );
@@ -72,7 +72,7 @@ final class PluginLinks {
 		$links['support'] = sprintf(
 			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
 			esc_url( self::CONTACT_URL ),
-			esc_html__( 'Get help', 'payment-comeback' )
+			esc_html__( 'Get help', 'renewsteady' )
 		);
 
 		return $links;
@@ -86,6 +86,6 @@ final class PluginLinks {
 	 * @return string
 	 */
 	private function basename(): string {
-		return defined( 'PAYMENT_COMEBACK_FILE' ) ? plugin_basename( PAYMENT_COMEBACK_FILE ) : 'payment-comeback/payment-comeback.php';
+		return defined( 'RENEWSTEADY_FILE' ) ? plugin_basename( RENEWSTEADY_FILE ) : 'renewsteady/renewsteady.php';
 	}
 }

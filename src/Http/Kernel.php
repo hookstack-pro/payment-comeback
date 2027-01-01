@@ -2,21 +2,21 @@
 /**
  * Middleware pipeline kernel.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http;
+namespace RenewSteady\Http;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Core\BindingResolutionException;
-use PaymentComeback\Http\Middleware\Middleware;
-use PaymentComeback\Http\Middleware\PublicAccess;
-use PaymentComeback\Http\Middleware\RequireCapability;
-use PaymentComeback\Http\Middleware\VerifyNonce;
+use RenewSteady\Core\Application;
+use RenewSteady\Core\BindingResolutionException;
+use RenewSteady\Http\Middleware\Middleware;
+use RenewSteady\Http\Middleware\PublicAccess;
+use RenewSteady\Http\Middleware\RequireCapability;
+use RenewSteady\Http\Middleware\VerifyNonce;
 use WP_Error;
 use WP_REST_Request;
 
@@ -74,8 +74,8 @@ final class Kernel {
 	public function run( array $middleware, WP_REST_Request $request ) {
 		if ( array() === $middleware ) {
 			return new WP_Error(
-				'payment_comeback_no_authorization',
-				__( 'This route has no authorization middleware. Add ->middleware(...) or mark it ->public() explicitly.', 'payment-comeback' ),
+				'renewsteady_no_authorization',
+				__( 'This route has no authorization middleware. Add ->middleware(...) or mark it ->public() explicitly.', 'renewsteady' ),
 				array( 'status' => 403 )
 			);
 		}

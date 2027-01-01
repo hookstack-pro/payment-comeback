@@ -2,18 +2,18 @@
 /**
  * Failed renewals in the shape the screens need.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Subscriptions\Subscriptions;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Data\Failures;
+use RenewSteady\Subscriptions\Subscriptions;
+use RenewSteady\Support\ExtensionPoints;
 use WC_Order;
 
 /**

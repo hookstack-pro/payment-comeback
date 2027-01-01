@@ -2,17 +2,17 @@
 /**
  * Privacy tools of WordPress.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Privacy;
+namespace RenewSteady\Privacy;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Recovery\DeclineReason;
+use RenewSteady\Data\Failures;
+use RenewSteady\Recovery\DeclineReason;
 use WP_User;
 
 /**
@@ -64,8 +64,8 @@ final class PersonalData {
 	 * @return array<string, mixed>
 	 */
 	public function add_exporter( array $exporters ): array {
-		$exporters['payment-comeback'] = array(
-			'exporter_friendly_name' => __( 'Payment Comeback', 'payment-comeback' ),
+		$exporters['renewsteady'] = array(
+			'exporter_friendly_name' => __( 'RenewSteady', 'renewsteady' ),
 			'callback'               => array( $this, 'export' ),
 		);
 
@@ -81,8 +81,8 @@ final class PersonalData {
 	 * @return array<string, mixed>
 	 */
 	public function add_eraser( array $erasers ): array {
-		$erasers['payment-comeback'] = array(
-			'eraser_friendly_name' => __( 'Payment Comeback', 'payment-comeback' ),
+		$erasers['renewsteady'] = array(
+			'eraser_friendly_name' => __( 'RenewSteady', 'renewsteady' ),
 			'callback'             => array( $this, 'erase' ),
 		);
 
@@ -105,24 +105,24 @@ final class PersonalData {
 
 		foreach ( $rows as $row ) {
 			$data[] = array(
-				'group_id'    => 'payment-comeback',
-				'group_label' => __( 'Failed renewal payments', 'payment-comeback' ),
-				'item_id'     => 'payment-comeback-' . $row['order_id'],
+				'group_id'    => 'renewsteady',
+				'group_label' => __( 'Failed renewal payments', 'renewsteady' ),
+				'item_id'     => 'renewsteady-' . $row['order_id'],
 				'data'        => array(
 					array(
-						'name'  => __( 'Order', 'payment-comeback' ),
+						'name'  => __( 'Order', 'renewsteady' ),
 						'value' => (string) $row['order_id'],
 					),
 					array(
-						'name'  => __( 'Amount', 'payment-comeback' ),
+						'name'  => __( 'Amount', 'renewsteady' ),
 						'value' => $row['amount'] . ' ' . $row['currency'],
 					),
 					array(
-						'name'  => __( 'Failed on', 'payment-comeback' ),
+						'name'  => __( 'Failed on', 'renewsteady' ),
 						'value' => $row['failed_at'] . ' UTC',
 					),
 					array(
-						'name'  => __( 'Reason', 'payment-comeback' ),
+						'name'  => __( 'Reason', 'renewsteady' ),
 						'value' => DeclineReason::label( (string) $row['reason'] ),
 					),
 				),
@@ -162,8 +162,8 @@ final class PersonalData {
 	public function add_policy_text(): void {
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
 			wp_add_privacy_policy_content(
-				__( 'Payment Comeback', 'payment-comeback' ),
-				wp_kses_post( wpautop( __( 'When the payment of a subscription renewal fails, we save the order number, the amount, the date and the reason the bank gave. We use this to try the payment again and to see how many payments fail.', 'payment-comeback' ) ) )
+				__( 'RenewSteady', 'renewsteady' ),
+				wp_kses_post( wpautop( __( 'When the payment of a subscription renewal fails, we save the order number, the amount, the date and the reason the bank gave. We use this to try the payment again and to see how many payments fail.', 'renewsteady' ) ) )
 			);
 		}
 	}

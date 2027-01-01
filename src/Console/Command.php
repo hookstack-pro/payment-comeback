@@ -2,16 +2,16 @@
 /**
  * Base WP-CLI command.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Console;
+namespace RenewSteady\Console;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 
 /**
  * Base class for WP-CLI commands, with container access and safe file writing.

@@ -2,12 +2,12 @@
 /**
  * Array helpers.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 

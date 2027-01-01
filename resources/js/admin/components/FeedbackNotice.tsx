@@ -49,7 +49,7 @@ export const FeedbackNotice = ({
 }) => (
 	<>
 		<span
-			className="pc-sr-only"
+			className="rs-sr-only"
 			role="status"
 			aria-live="polite"
 			aria-atomic="true"
@@ -57,12 +57,12 @@ export const FeedbackNotice = ({
 			{feedback?.message ?? ''}
 		</span>
 		{feedback && (
-			<div className={`pc-notice is-${feedback.type} pc-feedback`}>
-				<span className="pc-feedback__text">{feedback.message}</span>
+			<div className={`rs-notice is-${feedback.type} rs-feedback`}>
+				<span className="rs-feedback__text">{feedback.message}</span>
 				<button
 					type="button"
-					className="pc-feedback__close"
-					aria-label={__('Dismiss notice', 'payment-comeback')}
+					className="rs-feedback__close"
+					aria-label={__('Dismiss notice', 'renewsteady')}
 					onClick={onDismiss}
 				>
 					<CloseIcon />

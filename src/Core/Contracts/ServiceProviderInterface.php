@@ -2,12 +2,12 @@
 /**
  * Service provider contract.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core\Contracts;
+namespace RenewSteady\Core\Contracts;
 
 defined( 'ABSPATH' ) || exit;
 

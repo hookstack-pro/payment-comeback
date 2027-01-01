@@ -2,20 +2,20 @@
 /**
  * The application kernel: container plus provider lifecycle.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core;
+namespace RenewSteady\Core;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Contracts\ContainerInterface;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Core\Contracts\ContainerInterface;
+use RenewSteady\Support\ExtensionPoints;
 
 /**
- * The PaymentComeback application.
+ * The RenewSteady application.
  *
  * @since 1.0.0
  */
@@ -198,8 +198,8 @@ final class Application extends Container {
 	 * @return string
 	 */
 	public function version(): string {
-		if ( defined( 'PAYMENT_COMEBACK_VERSION' ) ) {
-			return (string) constant( 'PAYMENT_COMEBACK_VERSION' );
+		if ( defined( 'RENEWSTEADY_VERSION' ) ) {
+			return (string) constant( 'RENEWSTEADY_VERSION' );
 		}
 
 		return '0.0.0';

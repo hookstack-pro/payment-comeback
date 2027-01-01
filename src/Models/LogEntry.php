@@ -2,17 +2,17 @@
 /**
  * LogEntry model.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Models;
+namespace RenewSteady\Models;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One row in `{$wpdb->prefix}payment_comeback_logs` — a single activity-log event.
+ * One row in `{$wpdb->prefix}renewsteady_logs` — a single activity-log event.
  *
  * @since 1.0.0
  */
@@ -59,7 +59,7 @@ final class LogEntry extends Model {
 	);
 
 	/**
-	 * Unprefixed table suffix; resolves to `{$wpdb->prefix}payment_comeback_logs`.
+	 * Unprefixed table suffix; resolves to `{$wpdb->prefix}renewsteady_logs`.
 	 *
 	 * @var string
 	 */

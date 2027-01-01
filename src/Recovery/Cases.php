@@ -2,20 +2,20 @@
 /**
  * The life of a failed renewal.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Subscriptions\Subscriptions;
-use PaymentComeback\Support\ExtensionPoints;
-use PaymentComeback\Support\Orders;
+use RenewSteady\Data\Failures;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Subscriptions\Subscriptions;
+use RenewSteady\Support\ExtensionPoints;
+use RenewSteady\Support\Orders;
 use WC_Order;
 
 /**
@@ -228,9 +228,9 @@ final class Cases {
 		}
 
 		if ( Failures::WON_BACK === $status ) {
-			$this->logs->log( 'success', 'won_back', __( 'Payment won back.', 'payment-comeback' ), $order_id );
+			$this->logs->log( 'success', 'won_back', __( 'Payment won back.', 'renewsteady' ), $order_id );
 		} else {
-			$this->logs->log( 'info', 'lost', __( 'Payment lost: the order or its subscription ended.', 'payment-comeback' ), $order_id );
+			$this->logs->log( 'info', 'lost', __( 'Payment lost: the order or its subscription ended.', 'renewsteady' ), $order_id );
 		}
 
 		ExtensionPoints::failure_closed( $order_id, $status );
@@ -330,7 +330,7 @@ final class Cases {
 			'failed',
 			sprintf(
 				/* translators: %s: why the payment failed, for example "Card expired". */
-				__( 'Payment failed: %s.', 'payment-comeback' ),
+				__( 'Payment failed: %s.', 'renewsteady' ),
 				DeclineReason::label( $reason )
 			),
 			$order_id

@@ -2,12 +2,12 @@
 /**
  * A lock between two requests.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -62,6 +62,6 @@ final class Lock {
 	private function name( int $order_id ): string {
 		global $wpdb;
 
-		return 'payment_comeback_' . md5( $wpdb->dbname . '|' . $wpdb->prefix . '|' . $order_id );
+		return 'renewsteady_' . md5( $wpdb->dbname . '|' . $wpdb->prefix . '|' . $order_id );
 	}
 }

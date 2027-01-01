@@ -61,7 +61,7 @@ export default defineConfig({
 			},
 			output: {
 				format: 'iife',
-				name: 'PaymentComebackAdmin',
+				name: 'RenewSteadyAdmin',
 				inlineDynamicImports: true,
 				globals: {
 					'@wordpress/i18n': 'wp.i18n',

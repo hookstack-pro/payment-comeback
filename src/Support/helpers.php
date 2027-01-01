@@ -2,16 +2,16 @@
 /**
  * Global helper functions.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 
-if ( ! function_exists( 'payment_comeback' ) ) {
+if ( ! function_exists( 'renewsteady' ) ) {
 	/**
 	 * Resolve a service from the container, or return the application itself.
 	 *
@@ -23,7 +23,7 @@ if ( ! function_exists( 'payment_comeback' ) ) {
 	 * @param array<string, mixed>              $parameters Named overrides for constructor parameters.
 	 * @return ( $id is class-string<THelper> ? THelper : ( $id is null ? Application : mixed ) )
 	 */
-	function payment_comeback( ?string $id = null, array $parameters = array() ) {
+	function renewsteady( ?string $id = null, array $parameters = array() ) {
 		$app = Application::get_instance();
 
 		if ( null === $id ) {

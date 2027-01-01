@@ -6,7 +6,7 @@ import { NeedSubscriptions } from './NeedSubscriptions';
 import { routes } from '../routes';
 
 const navClass = ({ isActive }: { isActive: boolean }): string =>
-	isActive ? 'pc-nav__link is-active' : 'pc-nav__link';
+	isActive ? 'rs-nav__link is-active' : 'rs-nav__link';
 
 // WordPress sizes its sticky admin menu from a page height it measures only on load
 // and resize, so re-pin it whenever the app's own height changes.
@@ -60,23 +60,23 @@ export const Layout = () => {
 	const { pathname } = useLocation();
 	const appRef = useRepinAdminMenu();
 	const navRef = useActiveNavInView(pathname);
-	const subscriptions = window.PaymentComeback?.subscriptions ?? 'ready';
+	const subscriptions = window.RenewSteady?.subscriptions ?? 'ready';
 	const worksAlone =
 		routes.find((route) => route.path === pathname)?.worksAlone === true;
 
 	return (
-		<div ref={appRef} className="pc-app">
-			<h1 className="pc-header__title">
-				{__('Payment Comeback', 'payment-comeback')}
+		<div ref={appRef} className="rs-app">
+			<h1 className="rs-header__title">
+				{__('RenewSteady', 'renewsteady')}
 			</h1>
 
-			<div className="pc-shell">
+			<div className="rs-shell">
 				<nav
 					ref={navRef}
-					className="pc-nav"
-					aria-label={__('Payment Comeback', 'payment-comeback')}
+					className="rs-nav"
+					aria-label={__('RenewSteady', 'renewsteady')}
 				>
-					<ul className="pc-nav__list">
+					<ul className="rs-nav__list">
 						{routes.map((route) => (
 							<li key={route.path}>
 								<AdminLink
@@ -92,7 +92,7 @@ export const Layout = () => {
 					</ul>
 				</nav>
 
-				<main className="pc-page">
+				<main className="rs-page">
 					{subscriptions === 'ready' || worksAlone ? (
 						<Outlet />
 					) : (

@@ -2,12 +2,12 @@
 /**
  * Abstract validating form request.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Requests;
+namespace RenewSteady\Http\Requests;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -80,8 +80,8 @@ abstract class FormRequest {
 		// after the caller's permission has changed.
 		if ( ! $this->authorize() ) {
 			return new WP_Error(
-				'payment_comeback_forbidden',
-				__( 'You do not have permission to perform this action.', 'payment-comeback' ),
+				'renewsteady_forbidden',
+				__( 'You do not have permission to perform this action.', 'renewsteady' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -102,7 +102,7 @@ abstract class FormRequest {
 			if ( ! $is_present ) {
 				if ( in_array( 'required', $rules, true ) ) {
 					/* translators: %s: form field name. */
-					$errors[ $field ][] = sprintf( __( 'The %s field is required.', 'payment-comeback' ), $label );
+					$errors[ $field ][] = sprintf( __( 'The %s field is required.', 'renewsteady' ), $label );
 				}
 				continue;
 			}
@@ -124,8 +124,8 @@ abstract class FormRequest {
 			$first = reset( $errors );
 
 			return new WP_Error(
-				'payment_comeback_validation_failed',
-				is_array( $first ) && isset( $first[0] ) ? $first[0] : __( 'The submitted data is invalid.', 'payment-comeback' ),
+				'renewsteady_validation_failed',
+				is_array( $first ) && isset( $first[0] ) ? $first[0] : __( 'The submitted data is invalid.', 'renewsteady' ),
 				array(
 					'status' => 422,
 					'errors' => $errors,
@@ -174,27 +174,27 @@ abstract class FormRequest {
 	private function check_rule( string $rule, string $field, $value ): ?string {
 		if ( 'string' === $rule && ! is_string( $value ) ) {
 			/* translators: %s: form field name. */
-			return sprintf( __( 'The %s field must be a string.', 'payment-comeback' ), $field );
+			return sprintf( __( 'The %s field must be a string.', 'renewsteady' ), $field );
 		}
 
 		if ( 'integer' === $rule && false === filter_var( $value, FILTER_VALIDATE_INT ) ) {
 			/* translators: %s: form field name. */
-			return sprintf( __( 'The %s field must be an integer.', 'payment-comeback' ), $field );
+			return sprintf( __( 'The %s field must be an integer.', 'renewsteady' ), $field );
 		}
 
 		if ( 'email' === $rule && ( ! is_string( $value ) || ! is_email( $value ) ) ) {
 			/* translators: %s: form field name. */
-			return sprintf( __( 'The %s field must be a valid email address.', 'payment-comeback' ), $field );
+			return sprintf( __( 'The %s field must be a valid email address.', 'renewsteady' ), $field );
 		}
 
 		if ( 'url' === $rule && ( ! is_string( $value ) || false === wp_http_validate_url( $value ) ) ) {
 			/* translators: %s: form field name. */
-			return sprintf( __( 'The %s field must be a valid URL.', 'payment-comeback' ), $field );
+			return sprintf( __( 'The %s field must be a valid URL.', 'renewsteady' ), $field );
 		}
 
 		if ( 0 === strpos( $rule, 'in:' ) && ! in_array( is_scalar( $value ) ? (string) $value : null, explode( ',', substr( $rule, 3 ) ), true ) ) {
 			/* translators: %s: form field name. */
-			return sprintf( __( 'The selected %s is invalid.', 'payment-comeback' ), $field );
+			return sprintf( __( 'The selected %s is invalid.', 'renewsteady' ), $field );
 		}
 
 		$length = $this->length_of( $value );
@@ -204,7 +204,7 @@ abstract class FormRequest {
 
 			if ( $length > $max ) {
 				/* translators: 1: form field name, 2: maximum length. */
-				return sprintf( __( 'The %1$s field may not be longer than %2$d characters.', 'payment-comeback' ), $field, $max );
+				return sprintf( __( 'The %1$s field may not be longer than %2$d characters.', 'renewsteady' ), $field, $max );
 			}
 		}
 
@@ -213,7 +213,7 @@ abstract class FormRequest {
 
 			if ( $length < $min ) {
 				/* translators: 1: form field name, 2: minimum length. */
-				return sprintf( __( 'The %1$s field must be at least %2$d characters.', 'payment-comeback' ), $field, $min );
+				return sprintf( __( 'The %1$s field must be at least %2$d characters.', 'renewsteady' ), $field, $min );
 			}
 		}
 

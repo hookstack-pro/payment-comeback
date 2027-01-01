@@ -2,12 +2,12 @@
 /**
  * Abstract migration.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Database;
+namespace RenewSteady\Database;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +37,7 @@ abstract class Migration {
 	abstract public function down(): void;
 
 	/**
-	 * Get the table-name prefix (WordPress prefix + payment_comeback_).
+	 * Get the table-name prefix (WordPress prefix + renewsteady_).
 	 *
 	 * @since 1.0.0
 	 *
@@ -46,7 +46,7 @@ abstract class Migration {
 	protected function prefix(): string {
 		global $wpdb;
 
-		return $wpdb->prefix . 'payment_comeback_';
+		return $wpdb->prefix . 'renewsteady_';
 	}
 
 	/**

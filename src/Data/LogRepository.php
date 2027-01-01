@@ -2,16 +2,16 @@
 /**
  * Activity log read/write API.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Data;
+namespace RenewSteady\Data;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Models\LogEntry;
+use RenewSteady\Models\LogEntry;
 
 /**
  * Writes activity-log entries and reads them back for the admin log view.
@@ -157,7 +157,7 @@ final class LogRepository {
 	 * @since 1.0.0
 	 *
 	 * @param array<string, mixed> $args Query arguments (level, event, order_id).
-	 * @return \PaymentComeback\Models\QueryBuilder
+	 * @return \RenewSteady\Models\QueryBuilder
 	 */
 	private function filtered( array $args ) {
 		$query = LogEntry::query();

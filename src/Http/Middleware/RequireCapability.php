@@ -2,12 +2,12 @@
 /**
  * Capability check middleware.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Middleware;
+namespace RenewSteady\Http\Middleware;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,8 +51,8 @@ final class RequireCapability implements Middleware {
 	public function handle( WP_REST_Request $request ) {
 		if ( ! current_user_can( $this->capability ) ) {
 			return new WP_Error(
-				'payment_comeback_forbidden',
-				__( 'You do not have permission to perform this action.', 'payment-comeback' ),
+				'renewsteady_forbidden',
+				__( 'You do not have permission to perform this action.', 'renewsteady' ),
 				array( 'status' => 403 )
 			);
 		}

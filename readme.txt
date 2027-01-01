@@ -1,4 +1,4 @@
-=== Payment Comeback for WooCommerce ===
+=== RenewSteady - Failed payment recovery for WooCommerce Subscriptions ===
 Contributors: rishadbitcode
 Tags: woocommerce, subscriptions, failed payments, dunning, payment retry
 Requires at least: 6.5
@@ -13,7 +13,7 @@ Failed payment recovery for WooCommerce Subscriptions. Turn on automatic retries
 
 == Description ==
 
-Failed payment recovery for WooCommerce Subscriptions: Payment Comeback tries failed renewal payments again at good times, and shows how much money came back.
+Failed payment recovery for WooCommerce Subscriptions: RenewSteady tries failed renewal payments again at good times, and shows how much money came back.
 
 Cards expire. Banks say no for a day. When that happens to a renewal, a subscription can end although the customer wanted to keep it. Many stores never see how much this costs.
 
@@ -37,7 +37,7 @@ A payment counts as won back only when a renewal failed first and the same order
 * [WooCommerce Subscriptions](https://woocommerce.com/products/woocommerce-subscriptions/) 7.0 or newer. It is a paid plugin by WooCommerce and is not part of this one.
 * A payment method that can charge renewals by itself. The Retries screen names the ones in your store that cannot.
 
-Payment Comeback never charges a card itself. WooCommerce Subscriptions and your payment method do that.
+RenewSteady never charges a card itself. WooCommerce Subscriptions and your payment method do that.
 
 = Your data =
 
@@ -47,11 +47,11 @@ Everything stays in your own database. The plugin sends nothing to us. It works 
 
 The admin screens are built from the readable source in the folder `resources/js` of this plugin. To build them again, you need Node.js 24. In the plugin folder, run `npm install` and then `npm run build`. The result goes to `public/build`.
 
-The code is also public on [GitHub](https://github.com/hookstack-pro/payment-comeback). You can report a bug there.
+The code is also public on [GitHub](https://github.com/hookstack-pro/renewsteady). You can report a bug there.
 
 == External services ==
 
-Payment Comeback has no service of its own. It contacts one other service, and only when your store takes payments with the [WooCommerce Stripe plugin](https://wordpress.org/plugins/woocommerce-gateway-stripe/).
+RenewSteady has no service of its own. It contacts one other service, and only when your store takes payments with the [WooCommerce Stripe plugin](https://wordpress.org/plugins/woocommerce-gateway-stripe/).
 
 **Stripe** is a payment service. Before a failed renewal is tried again, the plugin can ask your own Stripe account, through the connection of the Stripe plugin:
 
@@ -65,8 +65,8 @@ Stripe: [terms of service](https://stripe.com/legal/ssa) and [privacy policy](ht
 == Installation ==
 
 1. Install and activate WooCommerce and WooCommerce Subscriptions.
-2. Install and activate Payment Comeback.
-3. Open **Payment Comeback** in the menu and press **Turn on retries**.
+2. Install and activate RenewSteady.
+3. Open **RenewSteady** in the menu and press **Turn on retries**.
 
 == Frequently Asked Questions ==
 
@@ -92,7 +92,7 @@ You choose. The normal schedule is a good start. A schedule can hold 8 tries in 
 
 = What happens on a copy of my store? =
 
-WooCommerce Subscriptions charges no cards on a copied store, and Payment Comeback follows it.
+WooCommerce Subscriptions charges no cards on a copied store, and RenewSteady follows it.
 
 = Does it support High-Performance Order Storage and the checkout block? =
 

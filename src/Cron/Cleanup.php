@@ -2,19 +2,19 @@
 /**
  * Daily cleanup job.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Cron;
+namespace RenewSteady\Cron;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Recovery\Cases;
-use PaymentComeback\Support\Settings;
+use RenewSteady\Data\Failures;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Recovery\Cases;
+use RenewSteady\Support\Settings;
 
 /**
  * Deletes old data, and checks open failed renewals in case an event was missed.
@@ -28,7 +28,7 @@ final class Cleanup {
 	 *
 	 * @var string
 	 */
-	public const HOOK = 'payment_comeback_cleanup';
+	public const HOOK = 'renewsteady_cleanup';
 
 	/**
 	 * Activity log.

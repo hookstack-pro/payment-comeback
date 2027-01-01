@@ -2,12 +2,12 @@
 /**
  * Fluent query builder over $wpdb.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Models;
+namespace RenewSteady\Models;
 
 defined( 'ABSPATH' ) || exit;
 

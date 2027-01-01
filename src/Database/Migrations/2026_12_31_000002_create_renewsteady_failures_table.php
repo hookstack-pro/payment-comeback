@@ -2,14 +2,14 @@
 /**
  * Create the table of failed renewals.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Database\Migration;
+use RenewSteady\Database\Migration;
 
 return new class() extends Migration {
 

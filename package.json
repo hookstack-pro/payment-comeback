@@ -1,5 +1,5 @@
 {
-	"name": "payment-comeback",
+	"name": "renewsteady",
 	"version": "1.0.0",
 	"description": "Automatic retries and a money report for failed WooCommerce Subscriptions renewals.",
 	"license": "GPL-2.0-or-later",

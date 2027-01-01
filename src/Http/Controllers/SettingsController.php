@@ -2,17 +2,17 @@
 /**
  * Settings controller.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Controllers;
+namespace RenewSteady\Http\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Support\Settings;
+use RenewSteady\Core\Application;
+use RenewSteady\Support\Settings;
 use WP_REST_Request;
 use WP_REST_Response;
 

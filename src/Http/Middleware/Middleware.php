@@ -2,12 +2,12 @@
 /**
  * Middleware contract.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Middleware;
+namespace RenewSteady\Http\Middleware;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -2,26 +2,26 @@
 /**
  * Recovery service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\ServiceProvider;
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Privacy\PersonalData;
-use PaymentComeback\Recovery\Cases;
-use PaymentComeback\Recovery\DeclineCodes;
-use PaymentComeback\Recovery\History;
-use PaymentComeback\Recovery\PaymentGuard;
-use PaymentComeback\Recovery\RetrySchedule;
-use PaymentComeback\Recovery\Tracker;
-use PaymentComeback\Subscriptions\Subscriptions;
+use RenewSteady\Core\ServiceProvider;
+use RenewSteady\Data\Failures;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Privacy\PersonalData;
+use RenewSteady\Recovery\Cases;
+use RenewSteady\Recovery\DeclineCodes;
+use RenewSteady\Recovery\History;
+use RenewSteady\Recovery\PaymentGuard;
+use RenewSteady\Recovery\RetrySchedule;
+use RenewSteady\Recovery\Tracker;
+use RenewSteady\Subscriptions\Subscriptions;
 
 /**
  * Starts everything that follows failed renewals.
@@ -72,7 +72,7 @@ final class RecoveryServiceProvider extends ServiceProvider {
 		);
 
 		add_action(
-			'payment_comeback_activated',
+			'renewsteady_activated',
 			function (): void {
 				$this->app->make( History::class )->forget();
 			}

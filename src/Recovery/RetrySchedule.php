@@ -2,17 +2,17 @@
 /**
  * When a failed renewal is tried again.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Data\Failures;
+use RenewSteady\Support\ExtensionPoints;
 use WC_Order;
 
 /**
@@ -28,7 +28,7 @@ final class RetrySchedule {
 	 *
 	 * @var string
 	 */
-	public const OPTION = 'payment_comeback_schedule';
+	public const OPTION = 'renewsteady_schedule';
 
 	public const OWN = 'own';
 
@@ -126,7 +126,7 @@ final class RetrySchedule {
 	 */
 	public function save( string $preset, array $waits ): string {
 		if ( self::OWN !== $preset && ! isset( self::PRESETS[ $preset ] ) ) {
-			return __( 'Please choose a schedule.', 'payment-comeback' );
+			return __( 'Please choose a schedule.', 'renewsteady' );
 		}
 
 		$waits   = self::OWN === $preset ? array_values( array_map( static fn ( $hours ): int => is_numeric( $hours ) ? (int) $hours : 0, $waits ) ) : array();
@@ -225,17 +225,17 @@ final class RetrySchedule {
 	private function problem( array $waits ): string {
 		if ( array() === $waits || count( $waits ) > self::MAX_TRIES ) {
 			/* translators: %d: highest number of tries. */
-			return sprintf( __( 'Use 1 to %d tries.', 'payment-comeback' ), self::MAX_TRIES );
+			return sprintf( __( 'Use 1 to %d tries.', 'renewsteady' ), self::MAX_TRIES );
 		}
 
 		if ( min( $waits ) < self::MIN_HOURS || max( $waits ) > self::MAX_HOURS ) {
 			/* translators: 1: shortest wait in hours, 2: longest wait in days. */
-			return sprintf( __( 'Wait %1$d hours to %2$d days between two tries.', 'payment-comeback' ), self::MIN_HOURS, self::MAX_HOURS / 24 );
+			return sprintf( __( 'Wait %1$d hours to %2$d days between two tries.', 'renewsteady' ), self::MIN_HOURS, self::MAX_HOURS / 24 );
 		}
 
 		if ( array_sum( $waits ) > self::MAX_IN_ALL ) {
 			/* translators: %d: number of days. */
-			return sprintf( __( 'All tries together must fit in %d days.', 'payment-comeback' ), self::MAX_IN_ALL / 24 );
+			return sprintf( __( 'All tries together must fit in %d days.', 'renewsteady' ), self::MAX_IN_ALL / 24 );
 		}
 
 		return '';

@@ -2,12 +2,12 @@
 /**
  * Abstract response transformer.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Resources;
+namespace RenewSteady\Http\Resources;
 
 defined( 'ABSPATH' ) || exit;
 

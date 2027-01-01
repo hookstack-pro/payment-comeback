@@ -2,17 +2,17 @@
 /**
  * Activity log controller.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Controllers;
+namespace RenewSteady\Http\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Data\LogRepository;
+use RenewSteady\Core\Application;
+use RenewSteady\Data\LogRepository;
 use WP_REST_Request;
 use WP_REST_Response;
 

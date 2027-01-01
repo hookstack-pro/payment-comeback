@@ -2,12 +2,12 @@
 /**
  * Container binding resolution exception.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core;
+namespace RenewSteady\Core;
 
 defined( 'ABSPATH' ) || exit;
 

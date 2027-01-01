@@ -16,10 +16,10 @@ const detail = (failure: Failure): string => {
 	}
 
 	return failure.next_try === ''
-		? __('No more tries', 'payment-comeback')
+		? __('No more tries', 'renewsteady')
 		: sprintf(
 				/* translators: %s: date and time. */
-				__('Next try %s', 'payment-comeback'),
+				__('Next try %s', 'renewsteady'),
 				formatDateTime(failure.next_try)
 			);
 };
@@ -27,13 +27,13 @@ const detail = (failure: Failure): string => {
 export const FailureHead = () => (
 	<thead>
 		<tr>
-			<th scope="col">{__('Customer', 'payment-comeback')}</th>
+			<th scope="col">{__('Customer', 'renewsteady')}</th>
 			<th scope="col" className="is-amount">
-				{__('Amount', 'payment-comeback')}
+				{__('Amount', 'renewsteady')}
 			</th>
-			<th scope="col">{__('Why it failed', 'payment-comeback')}</th>
-			<th scope="col">{__('Now', 'payment-comeback')}</th>
-			<th scope="col">{__('Failed on', 'payment-comeback')}</th>
+			<th scope="col">{__('Why it failed', 'renewsteady')}</th>
+			<th scope="col">{__('Now', 'renewsteady')}</th>
+			<th scope="col">{__('Failed on', 'renewsteady')}</th>
 		</tr>
 	</thead>
 );
@@ -47,17 +47,17 @@ export const FailureRows = ({ items }: { items: Failure[] }) => (
 				<tr key={failure.order_id}>
 					<td>
 						{failure.customer !== '' && (
-							<span className="pc-cell-main">
+							<span className="rs-cell-main">
 								{failure.customer}
 							</span>
 						)}
 						{failure.order_url === '' ? (
-							<span className="pc-muted">{order}</span>
+							<span className="rs-muted">{order}</span>
 						) : (
-							<a className="pc-link" href={failure.order_url}>
+							<a className="rs-link" href={failure.order_url}>
 								{sprintf(
 									/* translators: %s: order number with "#". */
-									__('Order %s', 'payment-comeback'),
+									__('Order %s', 'renewsteady'),
 									order
 								)}
 							</a>
@@ -70,12 +70,12 @@ export const FailureRows = ({ items }: { items: Failure[] }) => (
 					<td>
 						<StatusBadge status={failure.status} />
 						{detail(failure) !== '' && (
-							<span className="pc-cell-note">
+							<span className="rs-cell-note">
 								{detail(failure)}
 							</span>
 						)}
 					</td>
-					<td className="pc-muted">
+					<td className="rs-muted">
 						{formatDateTime(failure.failed_at)}
 					</td>
 				</tr>

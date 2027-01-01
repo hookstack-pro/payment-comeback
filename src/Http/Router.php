@@ -2,21 +2,21 @@
 /**
  * REST router.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http;
+namespace RenewSteady\Http;
 
 defined( 'ABSPATH' ) || exit;
 
 use Closure;
-use PaymentComeback\Core\Application;
-use PaymentComeback\Http\Requests\FormRequest;
 use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionParameter;
+use RenewSteady\Core\Application;
+use RenewSteady\Http\Requests\FormRequest;
 use Throwable;
 use WP_Error;
 use WP_REST_Request;
@@ -29,12 +29,12 @@ use WP_REST_Request;
 final class Router {
 
 	/**
-	 * REST namespace, e.g. "payment-comeback/v1".
+	 * REST namespace, e.g. "renewsteady/v1".
 	 *
 	 * @since 1.0.0
 	 * @var string
 	 */
-	private const REST_NAMESPACE = 'payment-comeback/v1';
+	private const REST_NAMESPACE = 'renewsteady/v1';
 
 	/**
 	 * The application/container instance.
@@ -360,12 +360,12 @@ final class Router {
 	 */
 	private function server_error( Throwable $exception ): WP_Error {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( sprintf( 'PaymentComeback route error: %s', $exception->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( sprintf( 'RenewSteady route error: %s', $exception->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 
 		return new WP_Error(
-			'payment_comeback_server_error',
-			__( 'An unexpected error occurred while handling the request.', 'payment-comeback' ),
+			'renewsteady_server_error',
+			__( 'An unexpected error occurred while handling the request.', 'renewsteady' ),
 			array( 'status' => 500 )
 		);
 	}

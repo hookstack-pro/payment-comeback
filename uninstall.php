@@ -2,25 +2,25 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-$payment_comeback_autoloader = __DIR__ . '/vendor/autoload.php';
+$renewsteady_autoloader = __DIR__ . '/vendor/autoload.php';
 
-if ( is_readable( $payment_comeback_autoloader ) ) {
-	require_once $payment_comeback_autoloader;
+if ( is_readable( $renewsteady_autoloader ) ) {
+	require_once $renewsteady_autoloader;
 
 	// The main plugin file is not loaded during uninstall, so set the base path here.
-	PaymentComeback\Core\Application::get_instance( plugin_dir_path( __FILE__ ) );
-	PaymentComeback\Core\Plugin::uninstall();
+	RenewSteady\Core\Application::get_instance( plugin_dir_path( __FILE__ ) );
+	RenewSteady\Core\Plugin::uninstall();
 } else {
 	// No autoloader (e.g. truncated install): mirror Plugin::uninstall() with direct $wpdb calls.
-	$payment_comeback_uninstall_site = static function (): void {
+	$renewsteady_uninstall_site = static function (): void {
 		global $wpdb;
 
-		$scheduled_hooks = array( 'payment_comeback_cleanup', 'payment_comeback_import' );
+		$scheduled_hooks = array( 'renewsteady_cleanup', 'renewsteady_import' );
 
 		foreach ( $scheduled_hooks as $scheduled_hook ) {
 			if ( function_exists( 'as_unschedule_all_actions' ) ) {
@@ -30,7 +30,7 @@ if ( is_readable( $payment_comeback_autoloader ) ) {
 			wp_unschedule_hook( $scheduled_hook );
 		}
 
-		$tables = array( $wpdb->prefix . 'payment_comeback_logs', $wpdb->prefix . 'payment_comeback_failures' );
+		$tables = array( $wpdb->prefix . 'renewsteady_logs', $wpdb->prefix . 'renewsteady_failures' );
 
 		foreach ( $tables as $table ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
@@ -38,11 +38,11 @@ if ( is_readable( $payment_comeback_autoloader ) ) {
 		}
 
 		$options = array(
-			'payment_comeback_settings',
-			'payment_comeback_schedule',
-			'payment_comeback_history',
-			'payment_comeback_db_version',
-			'payment_comeback_migrations',
+			'renewsteady_settings',
+			'renewsteady_schedule',
+			'renewsteady_history',
+			'renewsteady_db_version',
+			'renewsteady_migrations',
 		);
 
 		foreach ( $options as $option ) {
@@ -50,7 +50,7 @@ if ( is_readable( $payment_comeback_autoloader ) ) {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transients with per-visitor names cannot be deleted one by one.
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_payment_comeback_' ) . '%', $wpdb->esc_like( '_transient_timeout_payment_comeback_' ) . '%' ) );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_renewsteady_' ) . '%', $wpdb->esc_like( '_transient_timeout_renewsteady_' ) . '%' ) );
 	};
 
 	if ( is_multisite() ) {
@@ -59,12 +59,12 @@ if ( is_readable( $payment_comeback_autoloader ) ) {
 				'fields' => 'ids',
 				'number' => 0,
 			)
-		) as $payment_comeback_site_id ) {
-			switch_to_blog( (int) $payment_comeback_site_id );
-			$payment_comeback_uninstall_site();
+		) as $renewsteady_site_id ) {
+			switch_to_blog( (int) $renewsteady_site_id );
+			$renewsteady_uninstall_site();
 			restore_current_blog();
 		}
 	} else {
-		$payment_comeback_uninstall_site();
+		$renewsteady_uninstall_site();
 	}
 }

@@ -2,16 +2,16 @@
 /**
  * Configuration repository.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 
 /**
  * Loads and exposes the PHP files in the config/ directory via dot notation.

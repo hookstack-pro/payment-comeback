@@ -13,24 +13,24 @@ export const MoneyBand = ({
 	const parts = [
 		{
 			key: 'won-back',
-			name: __('Won back', 'payment-comeback'),
+			name: __('Won back', 'renewsteady'),
 			amount: total.won_back,
 		},
 		{
 			key: 'open',
-			name: __('Still open', 'payment-comeback'),
+			name: __('Still open', 'renewsteady'),
 			amount: total.open,
 		},
 		{
 			key: 'lost',
-			name: __('Lost', 'payment-comeback'),
+			name: __('Lost', 'renewsteady'),
 			amount: total.lost,
 		},
 		...(total.refunded > 0
 			? [
 					{
 						key: 'refunded',
-						name: __('Refunded', 'payment-comeback'),
+						name: __('Refunded', 'renewsteady'),
 						amount: total.refunded,
 					},
 				]
@@ -38,49 +38,49 @@ export const MoneyBand = ({
 	];
 
 	return (
-		<section className="pc-section">
-			<h2 className="pc-headline">
+		<section className="rs-section">
+			<h2 className="rs-headline">
 				{sprintf(
 					/* translators: 1: amount of money, 2: number of days. */
 					_n(
 						'%1$s won back in the last %2$d day',
 						'%1$s won back in the last %2$d days',
 						days,
-						'payment-comeback'
+						'renewsteady'
 					),
 					money(total.won_back),
 					days
 				)}
 			</h2>
-			<p className="pc-hint">
+			<p className="rs-hint">
 				{sprintf(
 					/* translators: 1: number of payments, 2: amount of money. */
 					_n(
 						'%1$d renewal payment failed, worth %2$s.',
 						'%1$d renewal payments failed, worth %2$s.',
 						total.count,
-						'payment-comeback'
+						'renewsteady'
 					),
 					total.count,
 					money(total.failed)
 				)}
 			</p>
-			<div className="pc-band" aria-hidden="true">
+			<div className="rs-band" aria-hidden="true">
 				{parts
 					.filter((part) => part.amount > 0)
 					.map((part) => (
 						<span
 							key={part.key}
-							className={`pc-band__part is-${part.key}`}
+							className={`rs-band__part is-${part.key}`}
 							style={{ flexGrow: part.amount }}
 						/>
 					))}
 			</div>
-			<ul className="pc-legend">
+			<ul className="rs-legend">
 				{parts.map((part) => (
 					<li key={part.key}>
 						<span
-							className={`pc-legend__dot is-${part.key}`}
+							className={`rs-legend__dot is-${part.key}`}
 							aria-hidden="true"
 						/>
 						{part.name}

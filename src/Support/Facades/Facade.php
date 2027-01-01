@@ -2,17 +2,17 @@
 /**
  * Abstract facade.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support\Facades;
+namespace RenewSteady\Support\Facades;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Core\BindingResolutionException;
+use RenewSteady\Core\Application;
+use RenewSteady\Core\BindingResolutionException;
 
 /**
  * Base class providing static proxy access to a container-resolved service.
@@ -64,7 +64,7 @@ abstract class Facade {
 	public static function __callStatic( string $method, array $arguments ) {
 		if ( null === self::$app ) {
 			throw new BindingResolutionException(
-				esc_html__( 'The facade application has not been set.', 'payment-comeback' )
+				esc_html__( 'The facade application has not been set.', 'renewsteady' )
 			);
 		}
 

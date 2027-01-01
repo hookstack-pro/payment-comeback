@@ -1,5 +1,5 @@
 declare global {
-	interface PaymentComebackBootData {
+	interface RenewSteadyBootData {
 		apiUrl: string;
 		nonce: string;
 		initialRoute?: string;
@@ -17,7 +17,7 @@ declare global {
 	}
 
 	interface Window {
-		PaymentComeback?: PaymentComebackBootData;
+		RenewSteady?: RenewSteadyBootData;
 		jQuery?: (target: Document) => { trigger: (event: string) => void };
 	}
 }

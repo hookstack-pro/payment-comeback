@@ -2,16 +2,16 @@
 /**
  * Config facade.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support\Facades;
+namespace RenewSteady\Support\Facades;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Support\Config as ConfigRepository;
+use RenewSteady\Support\Config as ConfigRepository;
 
 /**
  * Static proxy to the configuration repository.

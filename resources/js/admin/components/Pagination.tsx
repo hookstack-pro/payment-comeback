@@ -18,37 +18,34 @@ export const Pagination = ({
 	}
 
 	return (
-		<nav
-			className="pc-pagination"
-			aria-label={__('Pages', 'payment-comeback')}
-		>
+		<nav className="rs-pagination" aria-label={__('Pages', 'renewsteady')}>
 			<button
 				type="button"
-				className="pc-btn is-ghost is-sm"
+				className="rs-btn is-ghost is-sm"
 				disabled={page <= 1}
 				onClick={() => {
 					onPage(page - 1);
 				}}
 			>
-				{__('Previous', 'payment-comeback')}
+				{__('Previous', 'renewsteady')}
 			</button>
-			<span className="pc-nowrap">
+			<span className="rs-nowrap">
 				{sprintf(
 					/* translators: 1: current page, 2: number of pages. */
-					__('%1$d of %2$d', 'payment-comeback'),
+					__('%1$d of %2$d', 'renewsteady'),
 					page,
 					pages
 				)}
 			</span>
 			<button
 				type="button"
-				className="pc-btn is-ghost is-sm"
+				className="rs-btn is-ghost is-sm"
 				disabled={page >= pages}
 				onClick={() => {
 					onPage(page + 1);
 				}}
 			>
-				{__('Next', 'payment-comeback')}
+				{__('Next', 'renewsteady')}
 			</button>
 		</nav>
 	);

@@ -18,11 +18,11 @@ const sum = (waits: number[]): number =>
 const presetName = (key: string): string => {
 	switch (key) {
 		case 'quick':
-			return __('Short', 'payment-comeback');
+			return __('Short', 'renewsteady');
 		case 'long':
-			return __('Long', 'payment-comeback');
+			return __('Long', 'renewsteady');
 		default:
-			return __('Normal', 'payment-comeback');
+			return __('Normal', 'renewsteady');
 	}
 };
 
@@ -31,26 +31,26 @@ const summary = (waits: number[]): string => {
 
 	return sprintf(
 		/* translators: 1: number of tries, for example "6 tries", 2: number of days, for example "14 days". */
-		__('%1$s in %2$s', 'payment-comeback'),
+		__('%1$s in %2$s', 'renewsteady'),
 		sprintf(
 			/* translators: %d: number of tries. */
-			_n('%d try', '%d tries', waits.length, 'payment-comeback'),
+			_n('%d try', '%d tries', waits.length, 'renewsteady'),
 			waits.length
 		),
 		sprintf(
 			/* translators: %s: number of days. */
-			_n('%s day', '%s days', days, 'payment-comeback'),
+			_n('%s day', '%s days', days, 'renewsteady'),
 			String(days)
 		)
 	);
 };
 
 const TryLine = ({ waits, scale }: { waits: number[]; scale: number }) => (
-	<span className="pc-line" aria-hidden="true">
+	<span className="rs-line" aria-hidden="true">
 		{waits.map((_hours, index) => (
 			<span
 				key={index}
-				className="pc-line__dot"
+				className="rs-line__dot"
 				style={{
 					insetInlineStart: `${
 						(sum(waits.slice(0, index + 1)) / scale) * 100
@@ -92,24 +92,21 @@ const Plan = ({ plan }: { plan: RetryPlan }) => {
 					setFeedback(null);
 				}}
 			/>
-			<section className="pc-card">
-				<div className="pc-card__head">
-					<h2 className="pc-card__title">
-						{__('Try failed payments again', 'payment-comeback')}
+			<section className="rs-card">
+				<div className="rs-card__head">
+					<h2 className="rs-card__title">
+						{__('Try failed payments again', 'renewsteady')}
 					</h2>
 					<Switch
-						label={__(
-							'Try failed payments again',
-							'payment-comeback'
-						)}
+						label={__('Try failed payments again', 'renewsteady')}
 						checked={plan.enabled}
 						disabled={save.isPending}
 						onChange={(enabled) => {
 							send(
 								{ enabled },
 								enabled
-									? __('Retries are on.', 'payment-comeback')
-									: __('Retries are off.', 'payment-comeback')
+									? __('Retries are on.', 'renewsteady')
+									: __('Retries are off.', 'renewsteady')
 							);
 						}}
 					/>
@@ -117,50 +114,47 @@ const Plan = ({ plan }: { plan: RetryPlan }) => {
 
 				{plan.enabled && (
 					<form
-						className="pc-section"
+						className="rs-section"
 						onSubmit={(event) => {
 							event.preventDefault();
 							send(
 								isOwn ? { preset, waits } : { preset },
-								__('Saved.', 'payment-comeback')
+								__('Saved.', 'renewsteady')
 							);
 						}}
 					>
-						<fieldset className="pc-choices">
-							<legend className="pc-field__label">
-								{__(
-									'How long to keep trying',
-									'payment-comeback'
-								)}
+						<fieldset className="rs-choices">
+							<legend className="rs-field__label">
+								{__('How long to keep trying', 'renewsteady')}
 							</legend>
 							{plan.presets.map((option) => (
 								<label
 									key={option.key}
-									className="pc-choice"
-									htmlFor={`pc-preset-${option.key}`}
+									className="rs-choice"
+									htmlFor={`rs-preset-${option.key}`}
 								>
 									<input
-										id={`pc-preset-${option.key}`}
+										id={`rs-preset-${option.key}`}
 										type="radio"
-										name="pc-preset"
+										name="rs-preset"
 										checked={preset === option.key}
 										onChange={() => {
 											setPreset(option.key);
 											setWaits(option.waits);
 										}}
 									/>
-									<span className="pc-choice__name">
+									<span className="rs-choice__name">
 										{presetName(option.key)}
 										{option.key === plan.recommended && (
-											<span className="pc-muted">
+											<span className="rs-muted">
 												{__(
 													'Recommended',
-													'payment-comeback'
+													'renewsteady'
 												)}
 											</span>
 										)}
 									</span>
-									<span className="pc-choice__text">
+									<span className="rs-choice__text">
 										{summary(option.waits)}
 									</span>
 									<TryLine
@@ -180,43 +174,43 @@ const Plan = ({ plan }: { plan: RetryPlan }) => {
 						) : (
 							<button
 								type="button"
-								className="pc-link pc-advanced"
+								className="rs-link rs-advanced"
 								onClick={() => {
 									setPreset(OWN);
 								}}
 							>
 								{__(
 									'Advanced: set each try yourself',
-									'payment-comeback'
+									'renewsteady'
 								)}
 							</button>
 						)}
 
 						{plan.without.length > 0 && (
-							<p className="pc-hint">
+							<p className="rs-hint">
 								{sprintf(
 									/* translators: %s: names of payment methods, for example "PayPal Standard, Check payments". */
 									__(
 										'Not possible for payments with: %s',
-										'payment-comeback'
+										'renewsteady'
 									),
 									plan.without.join(', ')
 								)}
 							</p>
 						)}
 
-						<div className="pc-actions">
+						<div className="rs-actions">
 							<button
 								type="submit"
-								className="pc-btn is-primary"
+								className="rs-btn is-primary"
 								disabled={!isChanged || save.isPending}
 							>
-								{__('Save', 'payment-comeback')}
+								{__('Save', 'renewsteady')}
 							</button>
-							<span className="pc-hint">
+							<span className="rs-hint">
 								{__(
 									'Used for payments that fail from now on.',
-									'payment-comeback'
+									'renewsteady'
 								)}
 							</span>
 						</div>
@@ -238,8 +232,8 @@ export const Retries = () => {
 
 	if (isPending) {
 		return (
-			<div className="pc-card pc-section" aria-hidden="true">
-				<div className="pc-skeleton is-title" />
+			<div className="rs-card rs-section" aria-hidden="true">
+				<div className="rs-skeleton is-title" />
 			</div>
 		);
 	}

@@ -18,25 +18,25 @@ export interface AppRoute {
 export const routes: AppRoute[] = [
 	{
 		path: '/',
-		label: __('Overview', 'payment-comeback'),
+		label: __('Overview', 'renewsteady'),
 		icon: <NavIcon name="overview" />,
 		element: <Overview />,
 	},
 	{
 		path: '/payments',
-		label: __('Failed payments', 'payment-comeback'),
+		label: __('Failed payments', 'renewsteady'),
 		icon: <NavIcon name="payments" />,
 		element: <FailedPayments />,
 	},
 	{
 		path: '/retries',
-		label: __('Retries', 'payment-comeback'),
+		label: __('Retries', 'renewsteady'),
 		icon: <NavIcon name="retries" />,
 		element: <Retries />,
 	},
 	{
 		path: '/activity',
-		label: __('Activity', 'payment-comeback'),
+		label: __('Activity', 'renewsteady'),
 		icon: <NavIcon name="activity" />,
 		element: <Activity />,
 	},

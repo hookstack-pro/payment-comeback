@@ -3,7 +3,7 @@ import type { createMemoryRouter } from 'react-router-dom';
 
 type AppRouter = ReturnType<typeof createMemoryRouter>;
 
-const pages = window.PaymentComeback?.pages ?? {};
+const pages = window.RenewSteady?.pages ?? {};
 
 const pageSlug = (url: string): string | null => {
 	try {
@@ -48,12 +48,12 @@ export const initialRoute = (): string => {
 		return legacy;
 	}
 
-	return window.PaymentComeback?.initialRoute ?? '/';
+	return window.RenewSteady?.initialRoute ?? '/';
 };
 
 const highlightSidebar = (route: string) => {
 	const links = document.querySelectorAll<HTMLAnchorElement>(
-		'#toplevel_page_payment-comeback .wp-submenu a'
+		'#toplevel_page_renewsteady .wp-submenu a'
 	);
 
 	links.forEach((link) => {
@@ -85,7 +85,7 @@ export const isPlainLeftClick = (
 export const syncWithAdmin = (router: AppRouter) => {
 	const startRoute = router.state.location.pathname;
 	const serverTitle =
-		pages[window.PaymentComeback?.initialRoute ?? '/']?.title ?? '';
+		pages[window.RenewSteady?.initialRoute ?? '/']?.title ?? '';
 	const titleSuffix =
 		serverTitle && document.title.startsWith(serverTitle)
 			? document.title.slice(serverTitle.length)
@@ -147,7 +147,7 @@ export const syncWithAdmin = (router: AppRouter) => {
 	});
 
 	document
-		.querySelector('#toplevel_page_payment-comeback')
+		.querySelector('#toplevel_page_renewsteady')
 		?.addEventListener('click', (event) => {
 			const link = (event.target as Element).closest('a');
 			const route = link ? routeForUrl(link.href) : undefined;

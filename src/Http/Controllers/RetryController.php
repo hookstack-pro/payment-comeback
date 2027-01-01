@@ -2,19 +2,19 @@
 /**
  * Retry screen.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Controllers;
+namespace RenewSteady\Http\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Recovery\RetrySchedule;
-use PaymentComeback\Subscriptions\Subscriptions;
+use RenewSteady\Core\Application;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Recovery\RetrySchedule;
+use RenewSteady\Subscriptions\Subscriptions;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -110,7 +110,7 @@ final class RetryController extends Controller {
 	 */
 	public function update( WP_REST_Request $request ) {
 		if ( ! $this->subscriptions->is_ready() ) {
-			return new WP_Error( 'payment_comeback_no_subscriptions', __( 'Turn on WooCommerce Subscriptions first.', 'payment-comeback' ), array( 'status' => 409 ) );
+			return new WP_Error( 'renewsteady_no_subscriptions', __( 'Turn on WooCommerce Subscriptions first.', 'renewsteady' ), array( 'status' => 409 ) );
 		}
 
 		$enabled = $request->get_param( 'enabled' );
@@ -126,15 +126,15 @@ final class RetryController extends Controller {
 			$problem = $this->schedule->save( sanitize_key( $preset ), is_array( $waits ) ? $waits : array() );
 
 			if ( '' !== $problem ) {
-				return new WP_Error( 'payment_comeback_schedule', $problem, array( 'status' => 400 ) );
+				return new WP_Error( 'renewsteady_schedule', $problem, array( 'status' => 400 ) );
 			}
 
-			$this->logs->log( 'info', 'schedule', __( 'Retry schedule changed.', 'payment-comeback' ) );
+			$this->logs->log( 'info', 'schedule', __( 'Retry schedule changed.', 'renewsteady' ) );
 		}
 
 		if ( null !== $enabled && $on !== $this->subscriptions->are_retries_on() ) {
 			$this->subscriptions->turn_retries( $on );
-			$this->logs->log( 'info', 'retries', $on ? __( 'Retries turned on.', 'payment-comeback' ) : __( 'Retries turned off.', 'payment-comeback' ) );
+			$this->logs->log( 'info', 'retries', $on ? __( 'Retries turned on.', 'renewsteady' ) : __( 'Retries turned off.', 'renewsteady' ) );
 		}
 
 		return $this->index();

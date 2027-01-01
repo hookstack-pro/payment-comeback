@@ -2,27 +2,27 @@
 /**
  * Migration runner.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Database;
+namespace RenewSteady\Database;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 
 /**
  * Discovers, runs and reverses migrations.
  *
- * Applied migrations are tracked by file basename in the `payment_comeback_migrations` option.
+ * Applied migrations are tracked by file basename in the `renewsteady_migrations` option.
  *
  * @since 1.0.0
  */
 final class Migrator {
 
-	private const OPTION = 'payment_comeback_migrations';
+	private const OPTION = 'renewsteady_migrations';
 
 	/**
 	 * The application instance.

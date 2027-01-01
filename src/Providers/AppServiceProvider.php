@@ -2,21 +2,21 @@
 /**
  * Core application service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Console\CommandLoader;
-use PaymentComeback\Core\ServiceProvider;
-use PaymentComeback\Http\Kernel;
-use PaymentComeback\Http\Router;
-use PaymentComeback\Support\Config;
-use PaymentComeback\Support\Facades\Facade;
+use RenewSteady\Console\CommandLoader;
+use RenewSteady\Core\ServiceProvider;
+use RenewSteady\Http\Kernel;
+use RenewSteady\Http\Router;
+use RenewSteady\Support\Config;
+use RenewSteady\Support\Facades\Facade;
 
 /**
  * Registers the framework's core singletons and wires up facades.

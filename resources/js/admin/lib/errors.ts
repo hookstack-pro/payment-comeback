@@ -14,5 +14,5 @@ export const messageOf = (error: unknown): string => {
 
 	return error instanceof Error
 		? error.message
-		: __('Something went wrong.', 'payment-comeback');
+		: __('Something went wrong.', 'renewsteady');
 };

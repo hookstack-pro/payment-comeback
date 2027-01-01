@@ -2,12 +2,12 @@
 /**
  * Public-access middleware.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Middleware;
+namespace RenewSteady\Http\Middleware;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ use WP_REST_Request;
  * Explicit opt-in for an unauthenticated route.
  *
  * The kernel denies routes with an empty middleware stack; a public endpoint declares this via
- * {@see \PaymentComeback\Http\Route::public()}.
+ * {@see \RenewSteady\Http\Route::public()}.
  *
  * @since 1.0.0
  */

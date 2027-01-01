@@ -2,27 +2,27 @@
 /**
  * Route facade.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support\Facades;
+namespace RenewSteady\Support\Facades;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Http\Router;
+use RenewSteady\Http\Router;
 
 /**
  * Static proxy to the {@see Router} singleton.
  *
  * @since 1.0.0
  *
- * @method static \PaymentComeback\Http\Route get( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
- * @method static \PaymentComeback\Http\Route post( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
- * @method static \PaymentComeback\Http\Route put( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
- * @method static \PaymentComeback\Http\Route patch( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
- * @method static \PaymentComeback\Http\Route delete( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
+ * @method static \RenewSteady\Http\Route get( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
+ * @method static \RenewSteady\Http\Route post( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
+ * @method static \RenewSteady\Http\Route put( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
+ * @method static \RenewSteady\Http\Route patch( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
+ * @method static \RenewSteady\Http\Route delete( string $endpoint, \Closure|array{0: class-string, 1: string} $handler )
  * @method static string get_namespace()
  */
 final class Route extends Facade {

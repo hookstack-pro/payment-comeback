@@ -2,12 +2,12 @@
 /**
  * Why a bank refused a payment.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -107,40 +107,40 @@ final class DeclineReason {
 			case 'expired_card':
 			case 'invalid_expiry_month':
 			case 'invalid_expiry_year':
-				return __( 'Card expired', 'payment-comeback' );
+				return __( 'Card expired', 'renewsteady' );
 			case 'insufficient_funds':
-				return __( 'Not enough money', 'payment-comeback' );
+				return __( 'Not enough money', 'renewsteady' );
 			case 'card_velocity_exceeded':
 			case 'withdrawal_count_limit_exceeded':
-				return __( 'Card limit reached', 'payment-comeback' );
+				return __( 'Card limit reached', 'renewsteady' );
 			case 'stolen_card':
 			case 'lost_card':
 			case 'pickup_card':
-				return __( 'Card lost or stolen', 'payment-comeback' );
+				return __( 'Card lost or stolen', 'renewsteady' );
 			case 'authentication_required':
 			case 'authentication_not_handled':
-				return __( 'Bank wants the customer to confirm', 'payment-comeback' );
+				return __( 'Bank wants the customer to confirm', 'renewsteady' );
 			case 'incorrect_cvc':
 			case 'invalid_cvc':
 			case 'incorrect_number':
 			case 'invalid_number':
-				return __( 'Card details are wrong', 'payment-comeback' );
+				return __( 'Card details are wrong', 'renewsteady' );
 			case 'card_not_supported':
 			case 'transaction_not_allowed':
-				return __( 'Card does not allow this payment', 'payment-comeback' );
+				return __( 'Card does not allow this payment', 'renewsteady' );
 			case 'generic_decline':
 			case 'do_not_honor':
 			case 'call_issuer':
-				return __( 'Bank refused without a reason', 'payment-comeback' );
+				return __( 'Bank refused without a reason', 'renewsteady' );
 		}
 
 		switch ( self::group( $code ) ) {
 			case self::FINAL_DECLINE:
-				return __( 'Card can no longer be charged', 'payment-comeback' );
+				return __( 'Card can no longer be charged', 'renewsteady' );
 			case self::TROUBLE:
-				return __( 'Bank was not available', 'payment-comeback' );
+				return __( 'Bank was not available', 'renewsteady' );
 			default:
-				return __( 'Reason not known', 'payment-comeback' );
+				return __( 'Reason not known', 'renewsteady' );
 		}
 	}
 }

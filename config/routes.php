@@ -2,7 +2,7 @@
 /**
  * Route configuration.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
@@ -10,5 +10,5 @@ declare( strict_types=1 );
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'namespace' => 'payment-comeback/v1',
+	'namespace' => 'renewsteady/v1',
 );

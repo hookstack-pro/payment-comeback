@@ -18,10 +18,10 @@ const KEEP_DAYS = [30, 90, 365, 0];
 
 const keepLabel = (days: number): string =>
 	days === 0
-		? __('Keep everything', 'payment-comeback')
+		? __('Keep everything', 'renewsteady')
 		: sprintf(
 				/* translators: %d: number of days. */
-				_n('Keep %d day', 'Keep %d days', days, 'payment-comeback'),
+				_n('Keep %d day', 'Keep %d days', days, 'renewsteady'),
 				days
 			);
 
@@ -44,7 +44,7 @@ export const Activity = () => {
 				onSuccess: () => {
 					setFeedback({
 						type: 'success',
-						message: __('Saved.', 'payment-comeback'),
+						message: __('Saved.', 'renewsteady'),
 					});
 				},
 				onError: (error) => {
@@ -56,7 +56,7 @@ export const Activity = () => {
 
 	const onClear = () => {
 		// eslint-disable-next-line no-alert
-		if (!window.confirm(__('Delete all activity?', 'payment-comeback'))) {
+		if (!window.confirm(__('Delete all activity?', 'renewsteady'))) {
 			return;
 		}
 
@@ -78,17 +78,17 @@ export const Activity = () => {
 					setFeedback(null);
 				}}
 			/>
-			<section className="pc-card">
-				<div className="pc-card__head">
-					<h2 className="pc-card__title">
-						{__('Activity', 'payment-comeback')}
+			<section className="rs-card">
+				<div className="rs-card__head">
+					<h2 className="rs-card__title">
+						{__('Activity', 'renewsteady')}
 					</h2>
 					{settings && (
 						<select
-							className="pc-input"
+							className="rs-input"
 							aria-label={__(
 								'How long to keep activity',
-								'payment-comeback'
+								'renewsteady'
 							)}
 							value={settings.log_days}
 							disabled={saveSettings.isPending}
@@ -106,33 +106,30 @@ export const Activity = () => {
 				</div>
 
 				{data?.total === 0 ? (
-					<div className="pc-empty">
-						<p className="pc-empty__title">
-							{__('Nothing happened yet', 'payment-comeback')}
+					<div className="rs-empty">
+						<p className="rs-empty__title">
+							{__('Nothing happened yet', 'renewsteady')}
 						</p>
 						<p>
 							{__(
 								'Failed and paid renewals show up here.',
-								'payment-comeback'
+								'renewsteady'
 							)}
 						</p>
 					</div>
 				) : (
-					<div className="pc-table-wrap">
-						<table className="pc-table">
+					<div className="rs-table-wrap">
+						<table className="rs-table">
 							<thead>
 								<tr>
 									<th scope="col">
-										{__('When', 'payment-comeback')}
+										{__('When', 'renewsteady')}
 									</th>
 									<th scope="col">
-										{__(
-											'What happened',
-											'payment-comeback'
-										)}
+										{__('What happened', 'renewsteady')}
 									</th>
 									<th scope="col">
-										{__('Order', 'payment-comeback')}
+										{__('Order', 'renewsteady')}
 									</th>
 								</tr>
 							</thead>
@@ -142,16 +139,16 @@ export const Activity = () => {
 								) : (
 									data.items.map((entry) => (
 										<tr key={entry.id}>
-											<td className="pc-muted pc-nowrap">
+											<td className="rs-muted rs-nowrap">
 												{formatDateTime(
 													entry.created_at
 												)}
 											</td>
 											<td>{entry.message}</td>
-											<td className="pc-nowrap">
+											<td className="rs-nowrap">
 												{entry.order_id > 0 && (
 													<a
-														className="pc-link"
+														className="rs-link"
 														href={orderUrl(
 															entry.order_id
 														)}
@@ -179,11 +176,11 @@ export const Activity = () => {
 				<div>
 					<button
 						type="button"
-						className="pc-link"
+						className="rs-link"
 						disabled={clear.isPending}
 						onClick={onClear}
 					>
-						{__('Delete all activity', 'payment-comeback')}
+						{__('Delete all activity', 'renewsteady')}
 					</button>
 				</div>
 			)}

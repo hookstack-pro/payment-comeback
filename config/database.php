@@ -2,7 +2,7 @@
 /**
  * Database configuration.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
@@ -10,7 +10,7 @@ declare( strict_types=1 );
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'prefix'  => 'payment_comeback_',
+	'prefix'  => 'renewsteady_',
 	'charset' => 'utf8mb4',
 	'collate' => '',
 );

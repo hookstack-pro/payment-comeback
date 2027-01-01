@@ -4,17 +4,17 @@ import type { FailureStatus } from '../types/api';
 export const statusLabel = (status: FailureStatus): string => {
 	switch (status) {
 		case 'won_back':
-			return __('Won back', 'payment-comeback');
+			return __('Won back', 'renewsteady');
 		case 'lost':
-			return __('Lost', 'payment-comeback');
+			return __('Lost', 'renewsteady');
 		case 'open':
 		default:
-			return __('Still open', 'payment-comeback');
+			return __('Still open', 'renewsteady');
 	}
 };
 
 export const StatusBadge = ({ status }: { status: FailureStatus }) => (
-	<span className={`pc-badge is-${status.replace('_', '-')}`}>
+	<span className={`rs-badge is-${status.replace('_', '-')}`}>
 		{statusLabel(status)}
 	</span>
 );

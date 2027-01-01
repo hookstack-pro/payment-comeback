@@ -2,16 +2,16 @@
 /**
  * Listens to renewals.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Subscriptions\Subscriptions;
+use RenewSteady\Subscriptions\Subscriptions;
 use WC_Order;
 
 /**

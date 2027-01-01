@@ -2,17 +2,17 @@
 /**
  * Plugin settings store.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Support;
+namespace RenewSteady\Support;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Typed getter/updater over the `payment_comeback_settings` option.
+ * Typed getter/updater over the `renewsteady_settings` option.
  *
  * @since 1.0.0
  * @api
@@ -24,7 +24,7 @@ final class Settings {
 	 *
 	 * @var string
 	 */
-	public const OPTION = 'payment_comeback_settings';
+	public const OPTION = 'renewsteady_settings';
 
 	/**
 	 * Days the activity log can be kept. 0 keeps everything.

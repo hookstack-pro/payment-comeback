@@ -2,18 +2,18 @@
 /**
  * Keeps the card a subscription had before a payment that did not work.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Subscriptions\Subscriptions;
+use RenewSteady\Data\Failures;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Subscriptions\Subscriptions;
 use Throwable;
 use WC_Order;
 
@@ -123,7 +123,7 @@ final class SavedCard {
 		}
 
 		if ( $changed ) {
-			$this->logs->log( 'info', 'card', __( 'The new card of the customer did not work, so the next try uses the card from before.', 'payment-comeback' ), (int) $order->get_id() );
+			$this->logs->log( 'info', 'card', __( 'The new card of the customer did not work, so the next try uses the card from before.', 'renewsteady' ), (int) $order->get_id() );
 		}
 	}
 

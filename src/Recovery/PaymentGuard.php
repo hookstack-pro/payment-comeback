@@ -2,22 +2,22 @@
 /**
  * Keeps a renewal from being charged twice.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
 use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
 use Exception;
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Data\LogRepository;
-use PaymentComeback\Subscriptions\Subscriptions;
-use PaymentComeback\Support\Lock;
-use PaymentComeback\Support\Orders;
+use RenewSteady\Data\Failures;
+use RenewSteady\Data\LogRepository;
+use RenewSteady\Subscriptions\Subscriptions;
+use RenewSteady\Support\Lock;
+use RenewSteady\Support\Orders;
 use WC_Order;
 
 /**
@@ -187,8 +187,8 @@ final class PaymentGuard {
 	 */
 	private function why( int $wait ): string {
 		return $wait > OpenPayments::WAIT
-			? __( 'The customer sent a payment that has no result yet, so the next try waits. Look at your payment provider if this stays.', 'payment-comeback' )
-			: __( 'The customer is paying now, so the next try waits 15 minutes.', 'payment-comeback' );
+			? __( 'The customer sent a payment that has no result yet, so the next try waits. Look at your payment provider if this stays.', 'renewsteady' )
+			: __( 'The customer is paying now, so the next try waits 15 minutes.', 'renewsteady' );
 	}
 
 	/**
@@ -274,7 +274,7 @@ final class PaymentGuard {
 			return;
 		}
 
-		throw new RouteException( 'payment_comeback_wait', esc_html( $problem ), 409 );
+		throw new RouteException( 'renewsteady_wait', esc_html( $problem ), 409 );
 	}
 
 	/**
@@ -287,13 +287,13 @@ final class PaymentGuard {
 	 */
 	private function claim( int $order_id ): string {
 		if ( ! $this->lock->take( $order_id ) ) {
-			return __( 'We are trying your saved card right now. Please wait a minute.', 'payment-comeback' );
+			return __( 'We are trying your saved card right now. Please wait a minute.', 'renewsteady' );
 		}
 
 		$order = Orders::fresh( $order_id );
 
 		if ( ! $order instanceof WC_Order || ! $order->needs_payment() || $this->was_just_paid( $order ) ) {
-			return __( 'This renewal needs no payment any more.', 'payment-comeback' );
+			return __( 'This renewal needs no payment any more.', 'renewsteady' );
 		}
 
 		$this->saved_card->remember( $order );

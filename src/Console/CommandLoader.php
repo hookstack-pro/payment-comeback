@@ -2,17 +2,17 @@
 /**
  * WP-CLI command loader.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Console;
+namespace RenewSteady\Console;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Console\Commands\MigrateCommand;
-use PaymentComeback\Core\Application;
+use RenewSteady\Console\Commands\MigrateCommand;
+use RenewSteady\Core\Application;
 use WP_CLI;
 
 /**
@@ -53,6 +53,6 @@ final class CommandLoader {
 			return;
 		}
 
-		WP_CLI::add_command( 'payment-comeback migrate', $this->app->make( MigrateCommand::class ) );
+		WP_CLI::add_command( 'renewsteady migrate', $this->app->make( MigrateCommand::class ) );
 	}
 }

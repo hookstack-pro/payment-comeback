@@ -1,5 +1,5 @@
 {
-    "name": "payment-comeback/payment-comeback",
+    "name": "renewsteady/renewsteady",
     "description": "Automatic retries and a money report for failed WooCommerce Subscriptions renewals.",
     "version": "1.0.0",
     "type": "wordpress-plugin",
@@ -22,7 +22,7 @@
     },
     "autoload": {
         "psr-4": {
-            "PaymentComeback\\": "src/"
+            "RenewSteady\\": "src/"
         }
     },
     "config": {

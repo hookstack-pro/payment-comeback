@@ -2,20 +2,20 @@
 /**
  * Plugin lifecycle hooks (activation, deactivation, uninstall).
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core;
+namespace RenewSteady\Core;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Cron\Cleanup;
-use PaymentComeback\Cron\Scheduler;
-use PaymentComeback\Database\Migrator;
-use PaymentComeback\Recovery\History;
-use PaymentComeback\Support\Requirements;
+use RenewSteady\Cron\Cleanup;
+use RenewSteady\Cron\Scheduler;
+use RenewSteady\Database\Migrator;
+use RenewSteady\Recovery\History;
+use RenewSteady\Support\Requirements;
 
 /**
  * Centralises activation, deactivation and uninstall behaviour.
@@ -29,7 +29,7 @@ final class Plugin {
 	 *
 	 * @var array<int, string>
 	 */
-	private const TABLES = array( 'payment_comeback_logs', 'payment_comeback_failures' );
+	private const TABLES = array( 'renewsteady_logs', 'renewsteady_failures' );
 
 	/**
 	 * The plugin's options.
@@ -37,11 +37,11 @@ final class Plugin {
 	 * @var array<int, string>
 	 */
 	private const OPTIONS = array(
-		'payment_comeback_settings',
-		'payment_comeback_schedule',
-		'payment_comeback_history',
-		'payment_comeback_db_version',
-		'payment_comeback_migrations',
+		'renewsteady_settings',
+		'renewsteady_schedule',
+		'renewsteady_history',
+		'renewsteady_db_version',
+		'renewsteady_migrations',
 	);
 
 	/**
@@ -55,8 +55,8 @@ final class Plugin {
 	public static function activate( $network_wide = false ): void {
 		if ( ! Requirements::has_woocommerce() ) {
 			wp_die(
-				esc_html__( 'Payment Comeback requires WooCommerce to be installed and active.', 'payment-comeback' ),
-				esc_html__( 'Plugin dependency missing', 'payment-comeback' ),
+				esc_html__( 'RenewSteady requires WooCommerce to be installed and active.', 'renewsteady' ),
+				esc_html__( 'Plugin dependency missing', 'renewsteady' ),
 				array( 'back_link' => true )
 			);
 		}
@@ -95,13 +95,13 @@ final class Plugin {
 		$app->make( Migrator::class )->run();
 
 		/**
-		 * Fires after Payment Comeback has finished its activation routine.
+		 * Fires after RenewSteady has finished its activation routine.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param Application $app The application instance.
 		 */
-		do_action( 'payment_comeback_activated', $app );
+		do_action( 'renewsteady_activated', $app );
 	}
 
 	/**
@@ -129,17 +129,17 @@ final class Plugin {
 		self::clear_scheduled_actions( $app );
 
 		/**
-		 * Fires after Payment Comeback has finished its deactivation routine.
+		 * Fires after RenewSteady has finished its deactivation routine.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param Application $app The application instance.
 		 */
-		do_action( 'payment_comeback_deactivated', $app );
+		do_action( 'renewsteady_deactivated', $app );
 	}
 
 	/**
-	 * Set up a site added to a network where Payment Comeback is network-active.
+	 * Set up a site added to a network where RenewSteady is network-active.
 	 *
 	 * @since 1.0.0
 	 *
@@ -147,13 +147,13 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function initialize_site( $site ): void {
-		if ( ! $site instanceof \WP_Site || ! defined( 'PAYMENT_COMEBACK_FILE' ) ) {
+		if ( ! $site instanceof \WP_Site || ! defined( 'RENEWSTEADY_FILE' ) ) {
 			return;
 		}
 
 		$network_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
 
-		if ( ! isset( $network_plugins[ plugin_basename( PAYMENT_COMEBACK_FILE ) ] ) ) {
+		if ( ! isset( $network_plugins[ plugin_basename( RENEWSTEADY_FILE ) ] ) ) {
 			return;
 		}
 
@@ -261,10 +261,10 @@ final class Plugin {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transients with per-visitor names cannot be deleted one by one.
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_payment_comeback_' ) . '%', $wpdb->esc_like( '_transient_timeout_payment_comeback_' ) . '%' ) );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_renewsteady_' ) . '%', $wpdb->esc_like( '_transient_timeout_renewsteady_' ) . '%' ) );
 
 		/**
-		 * Fires after Payment Comeback has finished its uninstall routine.
+		 * Fires after RenewSteady has finished its uninstall routine.
 		 *
 		 * On multisite it fires once per site, while that site is switched to.
 		 *
@@ -272,7 +272,7 @@ final class Plugin {
 		 *
 		 * @param Application $app The application instance.
 		 */
-		do_action( 'payment_comeback_uninstalled', $app );
+		do_action( 'renewsteady_uninstalled', $app );
 	}
 
 	/**

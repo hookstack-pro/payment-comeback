@@ -2,16 +2,16 @@
 /**
  * Base REST controller.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Controllers;
+namespace RenewSteady\Http\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 use WP_REST_Response;
 
 /**

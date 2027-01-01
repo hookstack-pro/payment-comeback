@@ -20,9 +20,9 @@ export const Overview = () => {
 
 	if (isPending) {
 		return (
-			<div className="pc-card pc-section" aria-hidden="true">
-				<div className="pc-skeleton is-title" />
-				<div className="pc-skeleton is-band" />
+			<div className="rs-card rs-section" aria-hidden="true">
+				<div className="rs-skeleton is-title" />
+				<div className="rs-skeleton is-band" />
 			</div>
 		);
 	}
@@ -34,7 +34,7 @@ export const Overview = () => {
 				onSuccess: () => {
 					setFeedback({
 						type: 'success',
-						message: __('Retries are on.', 'payment-comeback'),
+						message: __('Retries are on.', 'renewsteady'),
 					});
 				},
 				onError: (error) => {
@@ -54,60 +54,60 @@ export const Overview = () => {
 			/>
 
 			{data.is_copy && (
-				<div className="pc-notice is-warning">
+				<div className="rs-notice is-warning">
 					{__(
 						'This is a copy of your store, so no card is charged here.',
-						'payment-comeback'
+						'renewsteady'
 					)}
 				</div>
 			)}
 
 			{!data.retries_on && (
-				<section className="pc-card pc-section pc-start">
+				<section className="rs-card rs-section rs-start">
 					<div>
-						<h2 className="pc-headline">
+						<h2 className="rs-headline">
 							{__(
 								'Failed payments are not tried again',
-								'payment-comeback'
+								'renewsteady'
 							)}
 						</h2>
-						<p className="pc-hint">
+						<p className="rs-hint">
 							{__(
 								'Turn on retries, and your store tries each card again by itself.',
-								'payment-comeback'
+								'renewsteady'
 							)}
 						</p>
 					</div>
 					<button
 						type="button"
-						className="pc-btn is-primary"
+						className="rs-btn is-primary"
 						disabled={retries.isPending}
 						onClick={turnOn}
 					>
-						{__('Turn on retries', 'payment-comeback')}
+						{__('Turn on retries', 'renewsteady')}
 					</button>
 				</section>
 			)}
 
-			<div className="pc-card">
+			<div className="rs-card">
 				{data.totals.length === 0 ? (
-					<div className="pc-empty">
-						<h2 className="pc-empty__title">
+					<div className="rs-empty">
+						<h2 className="rs-empty__title">
 							{data.is_reading
 								? __(
 										'Reading your last 90 days…',
-										'payment-comeback'
+										'renewsteady'
 									)
 								: __(
 										'No failed payments in the last 90 days',
-										'payment-comeback'
+										'renewsteady'
 									)}
 						</h2>
 						{!data.is_reading && (
 							<p>
 								{__(
 									'If a renewal payment fails, you see it here.',
-									'payment-comeback'
+									'renewsteady'
 								)}
 							</p>
 						)}
@@ -122,12 +122,12 @@ export const Overview = () => {
 					))
 				)}
 				{data.totals.length > 0 && data.complete_since !== '' && (
-					<p className="pc-card__foot">
+					<p className="rs-card__foot">
 						{sprintf(
 							/* translators: %s: date. */
 							__(
 								'Complete since %s. Payments won back earlier can be missing.',
-								'payment-comeback'
+								'renewsteady'
 							),
 							formatDay(data.complete_since.slice(0, 10))
 						)}
@@ -138,17 +138,17 @@ export const Overview = () => {
 			<OverviewExtra />
 
 			{data.latest.length > 0 && (
-				<section className="pc-card">
-					<div className="pc-card__head">
-						<h2 className="pc-card__title">
-							{__('Latest failed payments', 'payment-comeback')}
+				<section className="rs-card">
+					<div className="rs-card__head">
+						<h2 className="rs-card__title">
+							{__('Latest failed payments', 'renewsteady')}
 						</h2>
-						<AdminLink to="/payments" className="pc-link">
-							{__('See all', 'payment-comeback')}
+						<AdminLink to="/payments" className="rs-link">
+							{__('See all', 'renewsteady')}
 						</AdminLink>
 					</div>
-					<div className="pc-table-wrap">
-						<table className="pc-table is-stacked">
+					<div className="rs-table-wrap">
+						<table className="rs-table is-stacked">
 							<FailureHead />
 							<tbody>
 								<FailureRows items={data.latest} />

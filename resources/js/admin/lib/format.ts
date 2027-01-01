@@ -1,6 +1,6 @@
 const withSymbol = (
 	number: string,
-	format: PaymentComebackBootData['currency']
+	format: RenewSteadyBootData['currency']
 ): string => {
 	const symbol = format.symbol !== '' ? format.symbol : format.code;
 	// Non-breaking, as in WooCommerce: a price must never wrap away from its symbol.
@@ -24,7 +24,7 @@ const withSymbol = (
 const formatStoreNumber = (
 	amount: number,
 	decimals: number,
-	format: PaymentComebackBootData['currency']
+	format: RenewSteadyBootData['currency']
 ): string => {
 	const [integer = '0', fraction = ''] = Math.abs(amount)
 		.toFixed(decimals)
@@ -41,7 +41,7 @@ const formatStoreNumber = (
 
 const formatWooCommerceMoney = (
 	amount: number,
-	format: PaymentComebackBootData['currency']
+	format: RenewSteadyBootData['currency']
 ): string => {
 	const decimals = Math.max(0, Math.min(20, format.decimals));
 	const price = withSymbol(
@@ -57,7 +57,7 @@ export const formatMoney = (amount: number, currency: string): string => {
 		return amount.toFixed(2);
 	}
 
-	const wooCurrency = window.PaymentComeback?.currency;
+	const wooCurrency = window.RenewSteady?.currency;
 
 	// Only trust the store settings for the store's own currency; a historical
 	// row in another currency must not borrow this symbol.
@@ -122,7 +122,7 @@ export const formatMoneyTick = (
 	step: number,
 	axisMax: number
 ): string => {
-	const wooCurrency = window.PaymentComeback?.currency;
+	const wooCurrency = window.RenewSteady?.currency;
 	const store = wooCurrency?.code === currency ? wooCurrency : undefined;
 	const decimals = stepDecimals(step);
 	let number: string;

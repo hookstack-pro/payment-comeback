@@ -2,18 +2,18 @@
 /**
  * Admin service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Providers;
+namespace RenewSteady\Providers;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Admin\Menu;
-use PaymentComeback\Admin\PluginLinks;
-use PaymentComeback\Core\ServiceProvider;
+use RenewSteady\Admin\Menu;
+use RenewSteady\Admin\PluginLinks;
+use RenewSteady\Core\ServiceProvider;
 
 /**
  * Registers the admin menu that hosts the React dashboard.

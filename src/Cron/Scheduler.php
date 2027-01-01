@@ -2,12 +2,12 @@
 /**
  * Scheduler abstraction over Action Scheduler / wp-cron.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Cron;
+namespace RenewSteady\Cron;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ final class Scheduler {
 	 *
 	 * @var string
 	 */
-	public const GROUP = 'payment-comeback';
+	public const GROUP = 'renewsteady';
 
 	/**
 	 * Ensure a recurring job is scheduled (idempotent).

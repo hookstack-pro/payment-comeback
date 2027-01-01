@@ -1,4 +1,4 @@
-# Payment Comeback for WooCommerce
+# RenewSteady - Failed payment recovery for WooCommerce Subscriptions
 
 Failed payment recovery for WooCommerce Subscriptions. Turn on automatic retries and see how much money comes back.
 
@@ -7,7 +7,7 @@ Failed payment recovery for WooCommerce Subscriptions. Turn on automatic retries
 - A list shows each failed payment, the reason when it is known, and the next try.
 - Lost and stolen cards are not tried again.
 
-Payment Comeback never charges a card itself. WooCommerce Subscriptions and your payment method do that.
+RenewSteady never charges a card itself. WooCommerce Subscriptions and your payment method do that.
 
 ## What you need
 
@@ -17,7 +17,7 @@ Payment Comeback never charges a card itself. WooCommerce Subscriptions and your
 
 ## Install
 
-Put the files of this repository in `wp-content/plugins/payment-comeback` and activate the plugin. Nothing needs to be built first.
+Put the files of this repository in `wp-content/plugins/renewsteady` and activate the plugin. Nothing needs to be built first.
 
 ## Build the admin screens
 
@@ -30,7 +30,7 @@ npm run build
 
 ## Bugs and ideas
 
-[Open an issue](https://github.com/hookstack-pro/payment-comeback/issues). Please leave out customer names, emails, order details and keys. Report a security problem in private at https://hookstack.pro/contact.
+[Open an issue](https://github.com/hookstack-pro/renewsteady/issues). Please leave out customer names, emails, order details and keys. Report a security problem in private at https://hookstack.pro/contact.
 
 ## Licence
 

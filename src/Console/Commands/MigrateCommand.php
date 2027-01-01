@@ -1,18 +1,18 @@
 <?php
 /**
- * `wp payment-comeback migrate` command.
+ * `wp renewsteady migrate` command.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Console\Commands;
+namespace RenewSteady\Console\Commands;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Console\Command;
-use PaymentComeback\Database\Migrator;
+use RenewSteady\Console\Command;
+use RenewSteady\Database\Migrator;
 use WP_CLI;
 
 /**
@@ -27,7 +27,7 @@ final class MigrateCommand extends Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp payment-comeback migrate
+	 *     wp renewsteady migrate
 	 *
 	 * @since 1.0.0
 	 *

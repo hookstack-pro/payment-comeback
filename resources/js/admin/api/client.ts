@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const boot = window.PaymentComeback;
+const boot = window.RenewSteady;
 
 export const apiClient = axios.create({
 	baseURL: boot?.apiUrl ?? '',

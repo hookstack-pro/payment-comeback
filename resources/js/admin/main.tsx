@@ -6,12 +6,12 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 
 import './styles/main.css';
 
-const container = document.getElementById('payment-comeback-root');
+const container = document.getElementById('renewsteady-root');
 
 if (container) {
 	const root = createRoot(container);
 
-	if (window.PaymentComeback) {
+	if (window.RenewSteady) {
 		root.render(
 			<StrictMode>
 				<ErrorBoundary>
@@ -21,11 +21,11 @@ if (container) {
 		);
 	} else {
 		root.render(
-			<div className="pc-app">
-				<div className="pc-notice is-error" role="alert">
+			<div className="rs-app">
+				<div className="rs-notice is-error" role="alert">
 					{__(
-						'Payment Comeback could not start. Please reload the page.',
-						'payment-comeback'
+						'RenewSteady could not start. Please reload the page.',
+						'renewsteady'
 					)}
 				</div>
 			</div>

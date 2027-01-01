@@ -2,16 +2,16 @@
 /**
  * Abstract service provider.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Core;
+namespace RenewSteady\Core;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Contracts\ServiceProviderInterface;
+use RenewSteady\Core\Contracts\ServiceProviderInterface;
 
 /**
  * Base class for service providers.

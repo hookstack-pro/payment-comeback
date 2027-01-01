@@ -2,16 +2,16 @@
 /**
  * Failed renewals: read and write.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Data;
+namespace RenewSteady\Data;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Models\Failure;
+use RenewSteady\Models\Failure;
 
 /**
  * The only class that reads and writes the table of failed renewals.

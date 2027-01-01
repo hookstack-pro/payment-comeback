@@ -2,12 +2,12 @@
 /**
  * REST route value object.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http;
+namespace RenewSteady\Http;
 
 defined( 'ABSPATH' ) || exit;
 

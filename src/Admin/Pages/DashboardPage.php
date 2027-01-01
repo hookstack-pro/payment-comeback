@@ -2,16 +2,16 @@
 /**
  * Dashboard admin page.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Admin\Pages;
+namespace RenewSteady\Admin\Pages;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Core\Application;
+use RenewSteady\Core\Application;
 
 /**
  * Renders the admin page that hosts the React application.
@@ -48,7 +48,7 @@ final class DashboardPage {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'payment-comeback' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'renewsteady' ) );
 		}
 
 		require $this->app->base_path( 'resources/views/admin/root.php' );

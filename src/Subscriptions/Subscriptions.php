@@ -2,12 +2,12 @@
 /**
  * The only place that talks to WooCommerce Subscriptions.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Subscriptions;
+namespace RenewSteady\Subscriptions;
 
 defined( 'ABSPATH' ) || exit;
 

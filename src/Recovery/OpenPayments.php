@@ -2,17 +2,17 @@
 /**
  * Finds a payment the customer sent that has no result yet.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Recovery;
+namespace RenewSteady\Recovery;
 
 defined( 'ABSPATH' ) || exit;
 
-use PaymentComeback\Data\Failures;
-use PaymentComeback\Support\ExtensionPoints;
+use RenewSteady\Data\Failures;
+use RenewSteady\Support\ExtensionPoints;
 use Throwable;
 use WC_Order;
 

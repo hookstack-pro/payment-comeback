@@ -2,12 +2,12 @@
 /**
  * Nonce verification middleware.
  *
- * @package PaymentComeback
+ * @package RenewSteady
  */
 
 declare( strict_types=1 );
 
-namespace PaymentComeback\Http\Middleware;
+namespace RenewSteady\Http\Middleware;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,8 +34,8 @@ final class VerifyNonce implements Middleware {
 
 		if ( ! is_string( $nonce ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'wp_rest' ) ) {
 			return new WP_Error(
-				'payment_comeback_invalid_nonce',
-				__( 'Your session has expired. Please reload the page and try again.', 'payment-comeback' ),
+				'renewsteady_invalid_nonce',
+				__( 'Your session has expired. Please reload the page and try again.', 'renewsteady' ),
 				array( 'status' => 401 )
 			);
 		}
