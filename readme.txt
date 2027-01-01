@@ -43,10 +43,6 @@ Payment Comeback never charges a card itself. WooCommerce Subscriptions and your
 
 Everything stays in your own database. The plugin sends nothing to us. It works with the WordPress tools for exporting and erasing personal data. When you delete the plugin, its data is deleted too.
 
-= Payment Comeback Pro =
-
-A separate add-on sends customers a short series of emails with a payment link that needs no login. This plugin is complete without it.
-
 = For developers =
 
 The admin screens are built from the readable source in the folder `resources/js` of this plugin. To build them again, you need Node.js 24. In the plugin folder, run `npm install` and then `npm run build`. The result goes to `public/build`.
